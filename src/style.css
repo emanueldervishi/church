@@ -1,0 +1,1280 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@custom-variant dark (&:is(.dark *));
+@theme inline {
+  --font-sans: "Montserrat", sans-serif;
+  --font-heading: "EB Garamond", Georgia, serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) - 2px);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) + 2px);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+:root{
+  --background:#ffffff;--foreground:#202a31;
+  --card:#ffffff;--card-foreground:#202a31;--popover:#ffffff;--popover-foreground:#202a31;
+  --primary:#006db6;--primary-foreground:#ffffff;
+  --secondary:#eef5fa;--secondary-foreground:#193649;
+  --muted:#f1f5f7;--muted-foreground:#55646d;
+  --accent:#e6f2fb;--accent-foreground:#006db6;
+  --destructive:#9c3737;--border:#dce4e9;--input:#cbd8df;--ring:#006db6;
+  --radius:6px;--paper:#f4f6f7;--green:#0a3452;--green-light:#acd8ef;
+  --display:"EB Garamond",Georgia,serif;--body:"Montserrat",sans-serif;--ease:cubic-bezier(.22,1,.36,1);
+  font-family:var(--body);font-synthesis:none;color:var(--foreground);background:var(--background);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:106px}
+body{margin:0;min-width:0}
+a{color:inherit;text-decoration:none}
+button,a{-webkit-tap-highlight-color:transparent}
+button{cursor:pointer}
+img{display:block;width:100%;height:auto}
+h1,h2,h3,h4,p{margin:0}
+h1,h2,h3{font-family:var(--body);font-weight:600;letter-spacing:-.035em;line-height:1.12}
+h2{font-size:clamp(2.45rem,3.8vw,3.9rem);text-wrap:balance}
+h3{font-size:clamp(1.5rem,2.4vw,2.2rem)}
+h1 em,h2 em{font-style:normal;color:var(--primary);font-weight:inherit}
+p{font-size:1rem;color:var(--muted-foreground);line-height:1.75;max-width:67ch}
+a:focus-visible,button:focus-visible{outline:2px solid var(--ring);outline-offset:4px}
+.shell{width:min(calc(100% - 112px),1320px);margin-inline:auto}
+.eyebrow{color:var(--primary);font-size:11px;font-weight:650;letter-spacing:.12em;text-transform:uppercase;margin-bottom:15px}
+.site-button[data-slot="button"]{min-height:48px;height:auto;padding:13px 20px;gap:15px;font-weight:550;font-size:13px;border-radius:4px;line-height:1.3;transition:background .3s var(--ease),transform .3s var(--ease)}
+a.site-button[data-variant="default"]{color:var(--primary-foreground)}
+a.site-button[data-variant="outline"]{color:var(--foreground)}
+.site-button:hover{transform:translateY(-2px)}
+.site-button:active{transform:translateY(1px)}
+.site-button svg{transition:transform .3s var(--ease)}
+.site-button:hover svg{transform:translate(2px,-2px)}
+.text-link{display:inline-flex;align-items:center;gap:10px;color:var(--primary);font-weight:600;font-size:13px;line-height:1.35;margin-top:12px;padding-bottom:4px;border-bottom:1px solid #92bdd5;width:fit-content}
+.text-link svg{flex-shrink:0;transition:transform .25s var(--ease)}
+.text-link:hover svg{transform:translate(2px,-2px)}
+.site-header{position:sticky;top:0;z-index:20;background:#fffffff7;border-bottom:1px solid var(--border);color:var(--foreground)}
+.nav-inner{min-height:89px;display:flex;align-items:center;justify-content:space-between;gap:23px}
+.brand{display:flex;flex-direction:column;align-items:flex-start;gap:6px;width:208px;flex-shrink:0}
+.brand>img{filter:brightness(0) saturate(100%) invert(15%) sepia(9%) saturate(1618%) hue-rotate(100deg) brightness(91%) contrast(88%);width:100%;object-fit:contain}
+.brand>span{color:#526775;font-size:9px;font-weight:600;letter-spacing:.15em;padding-left:51px;white-space:nowrap}
+.nav-links{display:flex;align-items:center;justify-content:center;gap:clamp(15px,2vw,30px);flex:1}
+.nav-links>a,.header-give{font-size:13px;white-space:nowrap;font-weight:500;color:#2b3e4a}
+.nav-links>a:hover,.nav-links>a.active,.header-give:hover{color:var(--primary);text-decoration:underline;text-underline-offset:6px}
+.nav-actions{display:flex;align-items:center;gap:9px}
+.header-give{padding:9px 5px}
+.lang-switch[data-slot="button"]{color:var(--foreground);gap:6px;font-weight:550;padding:0 8px}
+a.nav-visit[data-slot="button"][data-variant="outline"]{height:42px;gap:10px;padding-inline:15px;font-weight:500;border-radius:4px;border-color:var(--primary);background:var(--primary);color:#fff}
+a.nav-visit[data-slot="button"][data-variant="outline"]:hover{background:#005d9b;color:#fff}
+.site-header .menu-toggle{display:none;background:transparent;border-color:var(--border);color:var(--primary)}
+.site-header .menu-toggle:hover,.site-header .menu-toggle[aria-expanded="true"]{background:var(--accent);color:var(--primary)}
+.mobile-sheet{padding:26px;max-width:360px}
+.mobile-sheet nav{display:grid;gap:0;margin-block:21px}
+.mobile-sheet nav>a{display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-bottom:1px solid var(--border);font-size:15px;font-weight:550}
+.mobile-sheet nav>a svg{width:17px;color:var(--primary)}
+.mobile-sheet nav>a.active{color:var(--primary)}
+.location-ribbon{display:grid;grid-template-columns:1fr 2fr;gap:38px;align-items:center;min-height:100px;padding:22px 0;border-bottom:1px solid var(--border)}
+.ribbon-intro strong{display:block;font-family:var(--display);font-size:29px;line-height:1.15;font-weight:400}
+.ribbon-intro small{display:block;color:var(--muted-foreground);font-size:12px;margin-top:3px}
+.ribbon-inner{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.ribbon-location{display:flex;align-items:center;gap:12px;padding:13px 21px;min-width:0;border-left:1px solid var(--border);transition:background .25s var(--ease)}
+.ribbon-location>svg:first-child{color:var(--primary);height:20px;width:20px;flex-shrink:0}
+.ribbon-location>svg:last-child{color:var(--primary);height:16px;width:16px;flex-shrink:0;margin-left:auto;transition:transform .3s var(--ease)}
+.ribbon-location span{font-size:16px;font-weight:550}
+.ribbon-location:hover{background:var(--accent)}
+.ribbon-location:hover>svg:last-child{transform:translate(2px,-2px)}
+.mission-band{background:var(--background);padding:90px 0 84px}
+.mission-inner{display:grid;grid-template-columns:1.25fr .75fr;gap:37px 75px;align-items:end}
+.mission-heading h2{font-size:clamp(2.5rem,4.4vw,4.15rem);max-width:770px;line-height:1.12}
+.mission-description{max-width:440px;padding-bottom:6px}
+.mission-description p{font-size:16px;line-height:1.75;margin-bottom:14px}
+.mission-values{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.mission-values>div{display:flex;align-items:center;gap:17px;min-height:91px;padding:22px;border-right:1px solid var(--border)}
+.mission-values>div:first-child{padding-left:0}
+.mission-values>div:last-child{padding-right:0;border-right:0}
+.mission-values>div>svg{width:32px;height:32px;color:var(--primary);flex-shrink:0}
+.mission-values h3{font-size:clamp(1.35rem,2.1vw,2.0rem)}
+.church-section{padding:84px 0 86px;background:var(--paper)}
+.church-full{padding:56px 0 90px;background:transparent}
+.section-heading{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:end;margin-bottom:36px}
+.section-heading p{justify-self:end;font-size:15px;max-width:395px;padding-bottom:4px}
+.section-action{justify-self:end}
+.church-directory{display:grid;grid-template-columns:205px minmax(0,1fr);gap:22px;align-items:stretch}
+.church-directory-tabs[data-slot="tabs-list"]{width:100%;height:auto;flex-direction:column;align-items:stretch;padding:0;background:transparent;border-radius:0;gap:0;justify-content:flex-start}
+.church-directory-tabs [data-slot="tabs-trigger"]{flex:0 0 auto;height:auto;justify-content:flex-start;gap:12px;padding:20px 9px;background:transparent;border:0;border-bottom:1px solid #cddce5;color:var(--muted-foreground);border-radius:0;font-size:17px;font-weight:500;box-shadow:none}
+.church-directory-tabs [data-slot="tabs-trigger"]:first-child{border-top:1px solid #cddce5}
+.church-directory-tabs [data-slot="tabs-trigger"][data-state="active"]{background:#e2f0fa;color:var(--primary);border-bottom-color:var(--primary)}
+.church-directory-tabs [data-slot="tabs-trigger"] svg:last-child{margin-left:auto;opacity:.75}
+.church-directory-panel{display:grid;grid-template-columns:1.1fr .9fr;background:var(--card);border:1px solid var(--border);min-height:390px;overflow:hidden;border-radius:3px;align-items:stretch}
+.directory-photo{position:relative;overflow:hidden;min-height:100%;background:#d7e3e8}
+.directory-photo img{position:absolute;inset:0;height:100%;width:100%;object-fit:cover;object-position:center 66%;filter:saturate(.78)}
+.directory-photo>span{position:absolute;left:15px;bottom:14px;background:#0a3452e5;color:#fff;padding:7px 10px;font-size:10px}
+.directory-info{padding:30px 36px;align-self:center}
+.directory-location{font-size:11px;color:var(--primary);display:flex;align-items:center;gap:6px;font-weight:550}
+.directory-info h3{font-family:var(--display);font-weight:400;font-size:clamp(3.2rem,5vw,4.8rem);line-height:.95;margin:13px 0}
+.directory-info .directory-summary{color:var(--foreground);font-size:15px;font-weight:550;margin-bottom:9px}
+.directory-info p{font-size:14px;line-height:1.73}
+.directory-buttons{margin-top:23px;display:flex;flex-wrap:wrap;gap:9px}
+.directory-buttons .site-button[data-slot="button"]{font-size:12px;padding:11px 13px;min-height:42px;gap:10px}
+.explore-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:30px 0;border-bottom:1px solid var(--border)}
+.explore-link{display:flex;gap:14px;align-items:center;padding:5px 23px;border-right:1px solid var(--border)}
+.explore-link:first-child{padding-left:0}
+.explore-link:last-child{border-right:0;padding-right:0}
+.explore-icon{display:grid;place-items:center;background:#e7f1f9;width:48px;height:48px;flex:0 0 48px;border-radius:50%;color:var(--primary)}
+.explore-link h3{font:550 17px/1.2 var(--body);letter-spacing:-.025em}
+.explore-link p{font-size:12px;line-height:1.5;margin-top:5px}
+.explore-link>svg{margin-left:auto;color:var(--primary);flex:0 0 19px;transition:transform .25s var(--ease)}
+.explore-link:hover>svg{transform:translate(3px,-3px)}
+.welcome{display:grid;grid-template-columns:.94fr 1.06fr;gap:clamp(42px,7vw,110px);align-items:center;padding-block:100px}
+.welcome-image{min-width:0}
+.portrait-wrap{overflow:hidden;background:var(--muted);border-radius:3px}
+.portrait-wrap img{aspect-ratio:1.35;object-fit:cover;filter:saturate(.78)}
+.photo-note{display:flex;gap:12px;padding-top:10px;align-items:center;font-size:11px;color:var(--muted-foreground)}
+.photo-note span{color:var(--primary);font-weight:650}
+.welcome-copy h2{font-size:clamp(2.55rem,4.1vw,4.0rem)}
+.welcome-copy p{margin:23px 0 16px}
+.welcome-copy .text-link{margin-top:15px}
+.impact-history{display:grid;grid-template-columns:.8fr 1.2fr;gap:65px;padding:40px 0 70px;border-top:1px solid var(--border);align-items:center}
+.impact-intro h2{font-size:clamp(2.4rem,3.2vw,3.1rem)}
+.impact-intro p{font-size:13px;margin-top:12px;max-width:360px}
+.impact-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.impact-stats>div{border-left:1px solid var(--border);padding:9px 17px;display:flex;flex-direction:column}
+.impact-stats strong{font:400 63px/.94 var(--display);color:var(--primary)}
+.impact-stats span{font-size:12px;color:var(--muted-foreground);line-height:1.5;margin-top:8px}
+.impact-details>.text-link{margin-left:17px;margin-top:17px}
+.ministry-preview{padding-block:88px 94px;border-top:1px solid var(--border)}
+.ministry-preview-grid{display:grid;grid-template-columns:1.07fr .93fr;grid-template-rows:repeat(3,minmax(0,auto));gap:20px 36px;align-items:stretch}
+.ministry-preview-item{min-width:0;height:100%}
+.ministry-preview-item:first-child{grid-row:span 3}
+.ministry-preview-item>a{display:grid;grid-template-columns:.83fr 1.17fr;gap:21px;height:100%;border-bottom:1px solid var(--border);padding-bottom:18px}
+.ministry-preview-item:first-child>a{display:flex;flex-direction:column;gap:20px;border-bottom:0;padding-bottom:0}
+.ministry-preview-image{overflow:hidden;min-height:150px;height:100%;background:var(--muted);border-radius:3px}
+.ministry-preview-item:first-child .ministry-preview-image{min-height:0;height:auto;aspect-ratio:1.43}
+.ministry-preview-image img{height:100%;object-fit:cover;filter:saturate(.8);transition:transform .65s var(--ease)}
+.ministry-preview-item>a:hover img{transform:scale(1.045)}
+.ministry-preview-copy{display:flex;flex-direction:column;align-items:flex-start;padding-block:4px}
+.ministry-preview-copy>svg{color:var(--primary);width:20px;height:20px;margin-bottom:9px}
+.ministry-preview-copy h3{font-size:clamp(1.6rem,2.15vw,2.0rem);line-height:1.15}
+.ministry-preview-item:first-child .ministry-preview-copy h3{font-size:clamp(2rem,3vw,3rem)}
+.ministry-preview-copy p{font-size:13px;line-height:1.62;margin:9px 0 12px}
+.ministry-preview-copy .text-link{margin-top:auto;font-size:12px}
+.center-action{display:flex;justify-content:center;margin-top:35px}
+.connection-section{padding:0 0 84px}
+.connection-panel{position:relative;isolation:isolate;display:grid;grid-template-columns:1.2fr .8fr;gap:75px;padding:53px 64px;align-items:center;background:var(--green);color:#ffffff;overflow:hidden;border-radius:3px}
+.connection-grid{position:absolute!important;z-index:-1;inset:0;color:#b1d9ef!important;fill:#b1d9ef!important;stroke:#b1d9ef!important;opacity:.14;mask-image:radial-gradient(ellipse at right,#000,transparent 70%);pointer-events:none}
+.connection-copy .eyebrow{color:#acd8ef}
+.connection-copy h2{font:600 clamp(2.7rem,4.5vw,4.5rem)/1.12 var(--body);letter-spacing:-.035em;color:#ffffff}
+.connection-copy h2 em{color:#a8d2e9}
+.connection-copy p{color:#e2edf4;margin:21px 0 26px;max-width:575px}
+.connection-copy .site-button[data-variant="default"]{background:#e5f4fc;color:#0a3452;border-color:#e5f4fc}
+.connection-copy .site-button[data-variant="default"]:hover{background:#d3eafb}
+.connection-identity{min-width:0;padding:25px 27px;border:1px solid #b5d9eb42;border-radius:2px;background:#ffffff04}
+.connection-identity>img{width:100%;max-width:285px;margin:5px 0 25px}
+.connection-identity [data-slot="separator"]{background:#b5d9eb42;margin-bottom:6px}
+.connection-identity>div:not([data-slot="separator"]){padding:15px 0;display:flex;gap:13px;align-items:center;font-size:14px;color:#e0edf4}
+.connection-identity svg{color:#a8d2e9;flex-shrink:0}
+.news-preview{padding:87px 0;background:var(--paper)}
+.story-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:25px;align-items:stretch}
+.story-grid>div,.story-card{min-width:0;height:100%;display:block}
+.story-card [data-slot="card"]{padding:0 0 15px;gap:0;height:100%;background:transparent;border:0;border-radius:0;box-shadow:none;outline:none;--tw-ring-shadow:0 0 #0000;border-bottom:1px solid var(--border)}
+.story-image{height:210px;overflow:hidden;background:var(--muted);border-radius:3px}
+.story-image>img{height:100%;width:100%;object-fit:cover;filter:saturate(.8);transition:transform .6s var(--ease)}
+.story-card:hover .story-image>img{transform:scale(1.045)}
+.story-global{display:grid;place-items:center;background:var(--green);padding:35px}
+.story-global>img{width:100%;height:auto;max-width:285px;object-fit:contain;filter:none}
+.story-card [data-slot="card-header"]{display:flex;flex-direction:column;gap:9px;padding:20px 0 15px;flex:1}
+.story-meta{display:flex;align-items:center;flex-wrap:wrap;gap:7px 13px;font-size:11px;font-weight:500;color:var(--muted-foreground)}
+.story-meta span:first-child{color:var(--primary);font-weight:650}
+.story-card h3{font-size:25px;line-height:1.22}
+.story-card [data-slot="card-description"]{font-size:14px;line-height:1.67;color:var(--muted-foreground)}
+.story-footer[data-slot="card-content"]{display:flex;justify-content:space-between;align-items:center;color:var(--primary);padding:10px 0 0;margin-top:auto;font-size:12px;font-weight:600}
+.news-preview .story-grid{grid-template-columns:1.05fr .95fr;grid-template-rows:repeat(2,minmax(0,auto));gap:20px 35px}
+.news-preview .story-grid>div:first-child{grid-row:span 2}
+.news-preview .story-grid>div:first-child .story-image{height:auto;aspect-ratio:1.58}
+.news-preview .story-grid>div:first-child h3{font-size:34px}
+.news-preview .story-grid>div:not(:first-child) .story-card [data-slot="card"]{display:grid;grid-template-columns:.87fr 1.13fr;grid-template-rows:1fr auto;gap:0 17px}
+.news-preview .story-grid>div:not(:first-child) .story-image{grid-row:span 2;min-height:100%;height:100%}
+.news-preview .story-grid>div:not(:first-child) .story-card [data-slot="card-header"]{padding:4px 0 12px}
+.news-preview .story-grid>div:not(:first-child) .story-card [data-slot="card-description"]{font-size:13px}
+.news-preview .story-grid>div:not(:first-child) .story-card h3{font-size:24px}
+.news-preview .story-grid>div:not(:first-child) .story-footer{padding-top:4px}
+.pastor-section{display:grid;grid-template-columns:1.1fr .9fr;gap:92px;align-items:center;padding-block:95px}
+.pastor-copy p{margin:22px 0}
+.pastor-photo{max-width:480px;justify-self:end;width:100%}
+.pastor-photo img{aspect-ratio:1.25;object-fit:cover;object-position:center center;filter:saturate(.78);border-radius:3px}
+.pastor-photo>div{padding:11px 0 2px;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:11px}
+.pastor-photo strong{font:550 16px/1.3 var(--body);letter-spacing:-.03em}
+.pastor-photo small{font-size:11px;color:var(--muted-foreground)}
+.faith-preview{padding:83px 0;border-top:1px solid var(--border)}
+.faith-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.faith-card{padding:23px 17px 20px 0;border-top:1px solid var(--border);display:flex;flex-direction:column;align-items:flex-start;transition:background .3s var(--ease)}
+.faith-card:hover{background:#e6f2fb91}
+.faith-card>svg:first-child{color:var(--primary);margin-bottom:18px}
+.faith-card h3{font-size:24px;line-height:1.2}
+.faith-card p{font-size:14px;margin:12px 0 22px}
+.faith-card>svg:last-child{margin-top:auto;color:var(--primary)}
+.cta-section{padding:0 0 75px}
+.cta-inner{display:flex;align-items:center;justify-content:space-between;gap:40px;background:var(--green);color:#ffffff;padding:46px 51px;border-radius:3px}
+.cta-inner .eyebrow{color:#b3d9ee}
+.cta-inner h2{font-size:clamp(2.5rem,4vw,4.0rem);max-width:720px;line-height:1.12}
+.cta-inner h2 em{color:#bce1f3}
+.cta-inner .site-button[data-variant="default"]{flex-shrink:0;background:#e5f4fc;color:#0a3452;border-color:#e5f4fc}
+.cta-inner .site-button[data-variant="default"]:hover{background:#d3eafb}
+.footer{background:#edf3f6;padding-top:51px;color:var(--foreground)}
+.footer-main{display:grid;grid-template-columns:1.4fr .85fr .9fr 1fr;gap:45px;padding-bottom:39px}
+.footer-main>div{min-width:0}
+.footer-brand .brand{width:210px;max-width:100%;margin-bottom:18px}
+.footer-brand p{color:var(--muted-foreground);font-size:13px;max-width:285px}
+.footer h4{font-size:14px;font-weight:650;margin:0 0 16px}
+.footer-main>div:not(:first-child)>a{display:flex;align-items:center;gap:6px;margin-top:11px;font-size:13px;color:#516573;overflow-wrap:anywhere;width:fit-content}
+.footer-main a:hover{color:var(--primary);text-decoration:underline;text-underline-offset:3px}
+.footer-bottom{padding:18px 0 25px;display:flex;justify-content:space-between;gap:20px;font-size:10px;color:var(--muted-foreground);line-height:1.6}
+.footer-bottom a{text-decoration:underline;text-underline-offset:2px}
+.page-hero{display:grid;grid-template-columns:1fr;gap:40px;align-items:center;padding:60px 0 68px;border-bottom:1px solid var(--border)}
+.page-hero-photo{grid-template-columns:1.05fr .95fr}
+.page-hero-image{height:335px;overflow:hidden;border-radius:3px}
+.page-hero-image img{height:100%;object-fit:cover;filter:saturate(.8)}
+.breadcrumbs{display:flex;align-items:center;gap:9px;color:var(--muted-foreground);font-size:12px;font-weight:500;margin-bottom:23px}
+.breadcrumbs a:hover{color:var(--primary)}
+.page-hero h1{font-family:var(--display);font-weight:400;font-size:clamp(3.7rem,6.2vw,6.4rem);line-height:1.03;max-width:1000px}
+.page-hero-photo h1{font-size:clamp(3.4rem,5.6vw,5.9rem)}
+.page-hero p{font-size:16px;margin-top:19px;max-width:650px}
+.timeline-section{padding:79px 0;background:var(--paper)}
+.timeline{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:25px;margin:32px 0 25px}
+.timeline>div{padding-top:20px;border-top:1px solid #b8cdd9}
+.timeline>div>span{color:var(--primary);font-size:11px;font-weight:650}
+.timeline h3{font-size:23px;margin:10px 0}
+.timeline p{font-size:14px}
+.leadership-history{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center;padding-bottom:75px}
+.leadership-history img{aspect-ratio:1.55;object-fit:cover;filter:saturate(.8);border-radius:3px}
+.leadership-history h2{font-size:clamp(2.5rem,3.8vw,3.7rem)}
+.leadership-history p{margin:20px 0}
+.about-global{max-width:980px;padding:52px 0 92px}
+.about-global p{margin:23px 0 27px}
+.detail-section{display:grid;grid-template-columns:1.3fr .7fr;gap:75px;padding:85px 0;align-items:start}
+.detail-section p{margin:18px 0}
+.detail-section .lead{font-weight:550;color:var(--foreground)}
+.detail-section .site-button{margin-top:10px}
+.detail-card{padding:29px;border:1px solid var(--border);background:var(--paper);border-radius:3px}
+.detail-card>svg{color:var(--primary)}
+.detail-card h3{font-size:29px;margin-top:14px}
+.detail-card .text-link{display:flex;margin-top:15px}
+.church-local-life{padding:0 0 80px}
+.other-churches{padding-bottom:76px}
+.other-churches h2{font-size:3.1rem;margin-bottom:24px}
+.other-churches a{display:flex;align-items:center;justify-content:space-between;padding:19px 0;font-family:var(--display);font-size:34px;border-top:1px solid var(--border)}
+.other-churches a:last-child{border-bottom:1px solid var(--border)}
+.other-churches a:hover{color:var(--primary)}
+.beliefs-section{display:grid;grid-template-columns:.8fr 1.2fr;gap:80px;padding:82px 0;align-items:start}
+.sticky-intro{position:sticky;top:115px}
+.sticky-intro h2{font-size:clamp(2.5rem,3.8vw,3.7rem)}
+.sticky-intro p{margin:20px 0}
+.belief-list article{display:flex;align-items:flex-start;padding:24px 0;border-top:1px solid var(--border);gap:17px}
+.belief-list article:last-child{border-bottom:1px solid var(--border)}
+.belief-list article>span{display:grid;place-items:center;background:var(--accent);color:var(--primary);border-radius:50%;flex:0 0 44px;height:44px}
+.belief-list article small{color:var(--primary);font-size:12px;font-weight:600}
+.belief-list h3{font-size:26px;margin:5px 0 10px}
+.belief-list article p{font-size:15px}
+.info-feature{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:center;padding:0 0 88px}
+.info-feature img{aspect-ratio:1.5;object-fit:cover;filter:saturate(.8);border-radius:3px}
+.info-feature p{margin:20px 0 24px}
+.article-layout{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:80px;align-items:start;padding:70px 0 90px}
+.long-article{max-width:850px;min-width:0;overflow-wrap:anywhere}
+.long-article h2{font-size:clamp(2.15rem,3.0vw,3.2rem);margin:32px 0 13px;line-height:1.15}
+.long-article h2:first-child{margin-top:0}
+.long-article h3{font-size:24px;margin:27px 0 14px}
+.long-article p{max-width:72ch;font-size:16px;line-height:1.8;margin:14px 0 18px}
+.long-article ul{padding-left:22px;list-style:disc;color:var(--muted-foreground);line-height:1.8;margin:13px 0 20px}
+.long-article .site-button{margin:12px 0 7px}
+.long-article .story-meta{margin-bottom:24px}
+.article-aside{padding:25px;border:1px solid var(--border);background:var(--paper);border-radius:3px;display:flex;flex-direction:column;align-items:flex-start;gap:14px;position:sticky;top:115px}
+.article-aside>svg{color:var(--primary)}
+.article-aside h3{font-size:25px}
+.article-aside .text-link{margin:4px 0;line-height:1.5;font-size:13px}
+.article-aside .text-link svg{flex-shrink:0}
+.news-archive{padding-block:49px 90px}
+.news-tabs[data-slot="tabs-list"],.resource-top [data-slot="tabs-list"]{height:auto;padding:4px;gap:3px;background:var(--muted);border-radius:5px;flex-wrap:wrap}
+.news-tabs[data-slot="tabs-list"]{margin-bottom:25px}
+.news-tabs [data-slot="tabs-trigger"],.resource-top [data-slot="tabs-trigger"]{padding:9px 13px;font-size:12px;height:auto}
+.resource-section{padding:62px 0 84px}
+.resource-top{display:flex;justify-content:space-between;align-items:center;gap:24px;margin-bottom:30px}
+.resource-top h2{font-size:clamp(2.4rem,3.4vw,3.4rem)}
+.resource-row{display:flex;align-items:center;gap:24px;border-top:1px solid var(--border);padding:23px 0}
+.resource-row:last-child{border-bottom:1px solid var(--border)}
+.resource-row>svg{color:var(--primary);flex-shrink:0}
+.resource-row>div{flex:1;min-width:0}
+.resource-row small{color:var(--primary);font-size:11px;font-weight:600}
+.resource-row h3{font-size:32px;margin:5px 0}
+.resource-row p{font-size:14px}
+.round-arrow{width:37px;height:37px;flex:0 0 37px;display:grid;place-items:center;color:var(--primary);border:1px solid var(--border);border-radius:50%;transition:transform .3s var(--ease),background .3s var(--ease)}
+.resource-row:hover .round-arrow{background:var(--accent);transform:translate(2px,-2px)}
+.contact-layout{display:grid;grid-template-columns:1fr 1fr;gap:74px;align-items:start;padding:76px 0}
+.contact-info h2{font-size:clamp(2.5rem,4vw,3.7rem)}
+.contact-info>p{margin:23px 0 26px}
+.contact-info>a{display:flex;gap:14px;align-items:center;padding:17px 0;border-top:1px solid var(--border);color:var(--primary)}
+.contact-info>a>svg{flex-shrink:0}
+.contact-info>a>svg:last-child{margin-left:auto}
+.contact-info>a>div{min-width:0}
+.contact-info>a small{display:block;margin-bottom:4px;color:var(--muted-foreground);font-size:11px}
+.contact-info>a strong{display:block;color:var(--foreground);font-size:14px;font-weight:600;overflow-wrap:anywhere}
+.source-note{display:block;color:var(--muted-foreground);font-size:12px;margin-top:14px;line-height:1.5}
+.source-note a{text-decoration:underline}
+.visit-card[data-slot="card"]{padding:29px;gap:23px;border-radius:4px;background:var(--card);border:1px solid var(--border);box-shadow:none}
+.visit-card [data-slot="card-header"],.visit-card [data-slot="card-content"]{padding:0}
+.visit-card h3{font-size:30px}
+.visit-card [data-slot="card-description"]{margin-top:6px}
+.visit-form{display:flex;flex-direction:column;gap:22px}
+.visit-form [data-slot="field-group"]{gap:18px}
+.visit-form [data-slot="field-label"]{font-size:13px}
+.visit-form [data-slot="input"],.visit-form [data-slot="native-select"],.visit-form [data-slot="textarea"]{min-height:45px;width:100%;padding:12px;max-width:100%}
+.visit-form [data-slot="native-select-wrapper"]{width:100%}
+.visit-form .site-button{align-self:flex-start}
+.form-status{display:flex;align-items:center;gap:8px;color:var(--primary);font-size:13px}
+.visit-faq{max-width:880px;padding-bottom:90px}
+.visit-faq h2{margin-bottom:22px}
+.visit-faq [data-slot="accordion-trigger"]{font-size:16px;font-weight:550;padding-block:18px}
+.visit-faq p{font-size:15px}
+.not-found{padding:90px 0}
+.not-found h1{font-size:5rem;margin-bottom:24px}
+@media(max-width:1200px){
+  .shell{width:calc(100% - 72px)}
+  .nav-inner{gap:15px}.brand{width:179px}.brand>span{padding-left:43px;font-size:8px}
+  .nav-links{gap:16px}.nav-links>a,.header-give{font-size:12px}.nav-actions{gap:6px}
+  .church-directory{grid-template-columns:175px 1fr}.directory-info{padding:23px}
+  .connection-panel{padding:43px 45px;gap:40px}.footer-main{gap:30px}
+}
+@media(max-width:950px){
+  .nav-links{display:none}.site-header .menu-toggle{display:inline-flex}.nav-inner{min-height:79px}
+  .cinematic-hero{width:calc(100% - 36px);height:610px;min-height:610px;margin-top:18px}
+  .cinematic-inner{width:calc(100% - 65px)}.cinematic-copy h1{font-size:clamp(4.75rem,10vw,6.7rem)}.hero-edge{display:none}
+  .location-ribbon{grid-template-columns:1fr;gap:14px}.ribbon-location:first-child{border-left:0;padding-left:0}
+  .mission-inner,.detail-section,.beliefs-section,.contact-layout,.leadership-history,.info-feature{gap:36px}
+  .mission-values>div{gap:11px;padding-inline:14px}.mission-values>div>svg{width:25px;height:25px}.mission-values h3{font-size:2rem}
+  .church-directory{grid-template-columns:145px 1fr;gap:14px}.church-directory-tabs [data-slot="tabs-trigger"]{font-size:15px;gap:7px;padding-inline:7px}
+  .church-directory-panel{grid-template-columns:1fr}.directory-photo{min-height:295px}.directory-info{padding:24px}
+  .explore-link{padding-inline:12px;gap:9px}.explore-icon{width:39px;height:39px;flex:0 0 39px}.explore-icon svg{width:23px}.explore-link h3{font-size:15px}
+  .welcome,.pastor-section{gap:39px;padding-block:75px}.impact-history{gap:30px}.impact-stats>div{padding-inline:11px}.impact-stats strong{font-size:52px}
+  .ministry-preview-grid{gap:15px 24px}.ministry-preview-item>a{grid-template-columns:1fr;gap:12px}
+  .ministry-preview-image{min-height:135px;max-height:175px}.ministry-preview-item:first-child .ministry-preview-image{max-height:none;aspect-ratio:1.15}
+  .connection-panel{padding:33px;gap:28px}.connection-identity{padding:20px}
+  .story-grid{gap:19px}.story-image{height:175px}.news-preview .story-grid>div:not(:first-child) .story-card [data-slot="card"]{display:flex}
+  .news-preview .story-grid>div:not(:first-child) .story-image{height:145px}
+  .article-layout{gap:34px;grid-template-columns:minmax(0,1fr) 240px}.resource-top{flex-direction:column;align-items:flex-start}.page-hero-image{height:280px}
+}
+@media(max-width:680px){
+  html{scroll-padding-top:82px}.shell{width:calc(100% - 36px)}
+  .nav-inner{min-height:69px;gap:8px}.brand{width:158px}.brand>span{padding-left:38px;font-size:7.7px}
+  .header-give,.nav-visit{display:none!important}.nav-actions{gap:5px}.lang-switch[data-slot="button"]{padding-inline:5px}
+  .cinematic-hero{width:calc(100% - 18px);margin-top:9px;min-height:580px;height:min(640px,calc(100dvh - 82px))}
+  .cinematic-photo{background-position:65% center}.cinematic-hero::after{background:linear-gradient(90deg,#17221ca8,#19241d48),linear-gradient(0deg,#18241d9c 0%,transparent 55%)}
+  .cinematic-inner{width:calc(100% - 36px);padding:44px 0 51px;min-height:inherit;align-items:center}
+  .cinematic-copy .hero-location{font-size:9px;line-height:1.5;letter-spacing:.115em;margin-bottom:19px}
+  .cinematic-copy h1{font-size:clamp(4.45rem,13.8vw,5.8rem);line-height:.9}
+  .cinematic-copy p{font-size:14px;line-height:1.65;margin:24px 0;max-width:335px}
+  .site-button[data-slot="button"]{font-size:12px;min-height:44px;padding:11px 13px;gap:10px}.hero-actions{gap:8px}
+  .location-ribbon{padding:17px 0 19px;gap:12px}.ribbon-intro strong{font-size:27px}.ribbon-location{padding:10px 7px;gap:6px}
+  .ribbon-location>svg:first-child{width:16px;height:16px}.ribbon-location>svg:last-child{width:12px;height:12px}.ribbon-location span{font-size:13px}
+  h2{font-size:clamp(3.1rem,10.4vw,4rem)}.eyebrow{font-size:10px;margin-bottom:12px}
+  .mission-band,.church-section,.welcome,.ministry-preview,.news-preview,.pastor-section,.faith-preview,.beliefs-section,.detail-section,.contact-layout,.resource-section,.timeline-section{padding-block:59px}
+  .mission-inner,.section-heading,.welcome,.pastor-section,.detail-section,.beliefs-section,.contact-layout,.connection-panel,.article-layout,.leadership-history,.info-feature,.page-hero-photo{grid-template-columns:1fr;gap:26px}
+  .mission-heading h2{font-size:clamp(3.5rem,11vw,4.1rem)}.mission-description{padding:0}.mission-values{grid-template-columns:1fr}
+  .mission-values>div,.mission-values>div:first-child,.mission-values>div:last-child{min-height:0;border-right:0;border-bottom:1px solid var(--border);padding:15px 0}.mission-values>div:last-child{border-bottom:0}.mission-values h3{font-size:2.4rem}
+  .section-heading{gap:15px;margin-bottom:23px}.section-heading p{justify-self:start;padding:0;font-size:14px}.section-action{justify-self:start}
+  .church-directory{display:flex;flex-direction:column;gap:12px}.church-directory-tabs[data-slot="tabs-list"]{flex-direction:row;gap:4px}
+  .church-directory-tabs [data-slot="tabs-trigger"]{flex:1;font-size:13px;padding:10px 4px;justify-content:center;border-top:1px solid #cddce5}
+  .church-directory-tabs [data-slot="tabs-trigger"] svg:last-child{display:none}.church-directory-tabs [data-slot="tabs-trigger"] svg:first-child{width:16px;height:16px}
+  .directory-photo{min-height:230px}.directory-info{padding:21px}.directory-info h3{font-size:4rem}.directory-buttons .site-button[data-slot="button"]{padding:10px 11px;font-size:11px;min-height:39px;gap:7px}
+  .explore-links{grid-template-columns:1fr;padding:9px 0}.explore-link,.explore-link:first-child,.explore-link:last-child{padding:13px 0;border-right:0;border-bottom:1px solid var(--border);gap:11px}.explore-link:last-child{border-bottom:0}
+  .welcome-copy{order:-1}.welcome-copy h2{font-size:clamp(3.35rem,10vw,4.1rem)}
+  .impact-history{grid-template-columns:1fr;gap:25px;padding:32px 0 45px}.impact-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:19px 0}.impact-stats>div{padding:5px 12px}.impact-details>.text-link{margin-left:12px}
+  .ministry-preview-grid,.story-grid,.news-preview .story-grid,.faith-grid{grid-template-columns:1fr;grid-template-rows:auto;gap:21px}
+  .ministry-preview-item:first-child,.news-preview .story-grid>div:first-child{grid-row:auto}
+  .ministry-preview-item>a,.ministry-preview-item:first-child>a{display:grid;grid-template-columns:1fr;gap:16px;padding-bottom:18px;border-bottom:1px solid var(--border)}
+  .ministry-preview-image,.ministry-preview-item:first-child .ministry-preview-image{height:230px;min-height:0;max-height:none;aspect-ratio:auto}
+  .ministry-preview-copy h3,.ministry-preview-item:first-child .ministry-preview-copy h3{font-size:2.8rem}
+  .connection-section{padding-bottom:55px}.connection-panel{padding:28px 23px;gap:26px}.connection-copy h2{font-size:3.7rem}
+  .connection-identity{padding:20px}.connection-identity>img{max-width:230px;margin-bottom:20px}.connection-identity>div:not([data-slot="separator"]){font-size:13px;padding:11px 0}
+  .story-image,.news-preview .story-grid>div:not(:first-child) .story-image{height:210px;min-height:0}
+  .news-preview .story-grid>div:first-child .story-image{aspect-ratio:1.5}.news-preview .story-grid>div:first-child h3{font-size:36px}.news-preview .story-grid>div:not(:first-child) .story-card h3{font-size:32px}
+  .news-preview .story-grid>div:not(:first-child) .story-card [data-slot="card-header"]{padding:15px 0 11px}
+  .pastor-photo{justify-self:start}.faith-card{padding:18px 0}
+  .cta-section{padding-bottom:48px}.cta-inner{padding:28px 24px;flex-direction:column;align-items:flex-start;gap:25px}.cta-inner h2{font-size:3.4rem}
+  .footer{padding-top:40px}.footer-main{grid-template-columns:1fr 1fr;gap:27px 15px}.footer-brand,.footer-main>div:last-child{grid-column:1/-1}.footer-bottom{flex-direction:column;gap:8px;padding-bottom:20px}
+  .page-hero{padding:34px 0 43px;gap:23px}.page-hero h1,.page-hero-photo h1{font-size:clamp(4rem,11.5vw,5rem)}.page-hero-image{height:235px}.page-hero p{font-size:15px}.breadcrumbs{margin-bottom:18px}
+  .timeline{grid-template-columns:1fr 1fr;gap:22px 15px}.timeline h3{font-size:27px}.timeline p{font-size:13px}
+  .leadership-history{padding-bottom:55px}.about-global{padding:15px 0 62px}.detail-card,.visit-card[data-slot="card"]{padding:22px}
+  .sticky-intro,.article-aside{position:static}.belief-list h3{font-size:2.15rem}.belief-list article{gap:13px}
+  .article-layout{padding:48px 0 60px;gap:32px}.long-article h2{font-size:3.2rem}.long-article p{font-size:15px}
+  .news-archive{padding:31px 0 65px}.news-tabs [data-slot="tabs-trigger"],.resource-top [data-slot="tabs-trigger"]{font-size:11px;padding:8px 9px}
+  .resource-row{gap:12px}.resource-row>svg{width:22px}.resource-row h3{font-size:24px}.resource-row p{font-size:13px}
+  .info-feature,.church-local-life{padding-bottom:55px}.visit-faq{padding-bottom:64px}
+}
+@media(max-width:375px){.brand{width:137px}.brand>span{padding-left:33px}.ribbon-location>svg:last-child{display:none}.cinematic-copy h1{font-size:4rem}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important}.connection-grid{display:none}}
+/* Denominational masthead and navigation */
+.site-header{background:#fff;border-bottom:1px solid #dbe5eb;box-shadow:0 2px 12px #0a345207}
+.official-utility{background:#eff5f8;border-bottom:1px solid #e2eaf0;color:#3e5361;font-size:11px;font-weight:500}
+.utility-row,.utility-row>span,.utility-row>div,.utility-row a,.utility-language{display:flex;align-items:center;gap:7px}
+.utility-row{min-height:35px;justify-content:space-between}
+.utility-row>div{gap:23px}
+.utility-row a:hover,.utility-language:hover{color:#006db6}
+.utility-language{background:none;border:0;padding:3px 0;font-weight:500}
+.nav-inner{min-height:88px;gap:25px}
+.brand{width:240px;gap:5px}
+.brand>img{filter:none;object-fit:contain}
+.brand>span{color:#3d5360;font-size:9px;font-weight:600;letter-spacing:.15em;padding-left:71px}
+.nav-actions{gap:11px}
+.main-navigation[data-slot="navigation-menu"]{flex:1;max-width:100%;justify-content:flex-end}
+.main-navigation [data-slot="navigation-menu-list"]{gap:7px;justify-content:flex-end}
+.main-navigation [data-slot="navigation-menu-trigger"],.main-navigation .nav-news{font:600 13px/1.25 var(--body);height:46px;color:#1f3544;background:transparent;border-radius:4px;padding:10px 12px;white-space:nowrap}
+.main-navigation [data-slot="navigation-menu-trigger"]:hover,.main-navigation [data-slot="navigation-menu-trigger"][data-state="open"],.main-navigation .nav-news:hover{color:var(--ink);background:transparent}
+.main-navigation [data-slot="navigation-menu-trigger"] svg{width:13px;height:13px;margin-left:6px}
+.main-navigation [data-slot="navigation-menu-content"].official-menu-panel{width:335px;max-height:510px;overflow:auto;padding:17px 17px 12px;background:#fff;border:1px solid #dce7ef;border-radius:4px;box-shadow:0 18px 35px #12374e16}
+.official-menu-title{font-size:12px;letter-spacing:.10em;text-transform:uppercase;color:#006db6;font-weight:650;padding:4px 9px 13px;border-bottom:1px solid #dce5eb;margin-bottom:6px}
+.official-menu-link{display:flex!important;justify-content:space-between;gap:13px;padding:12px 9px!important;border-radius:3px!important}
+.official-menu-link:hover{background:#edf5fa}
+.official-menu-link strong{display:block;font-size:13px;font-weight:600;color:#183449;line-height:1.35}
+.official-menu-link small{display:block;margin-top:5px;font-size:11px;color:#657681;font-weight:400;line-height:1.45}
+.official-menu-link svg{color:#006db6;flex-shrink:0}
+.search-trigger[data-slot="button"]{color:#17384e;border-radius:4px;border:1px solid #dce7ed;width:40px;height:40px}
+.search-trigger[data-slot="button"]:hover{background:#efeeec;color:var(--ink)}
+.search-trigger svg{width:19px!important;height:19px!important}
+a.nav-visit[data-slot="button"][data-variant="outline"]{border-radius:4px;background:#006db6;border-color:#006db6;color:white;height:43px;font-size:12px;padding-inline:14px}
+a.nav-visit[data-slot="button"][data-variant="outline"]:hover{background:#00588e}
+.site-header .menu-toggle{color:#0a3452}
+.site-search-dialog[data-slot="dialog-content"]{max-width:min(590px,calc(100% - 28px));padding:22px;border:1px solid #d6e3eb;border-radius:7px}
+.site-search-dialog [data-slot="dialog-title"]{font:600 20px/1.3 var(--body);color:#17384e}
+.site-search-dialog [data-slot="command-input-wrapper"]{padding:5px 0 9px}
+.site-search-dialog [data-slot="input-group"]{min-height:43px;border-color:#d8e4ed;background:#f3f7fa}
+.site-search-dialog [data-slot="command-input"]{font-size:14px}
+.site-search-dialog [data-slot="command-item"]{padding:10px;gap:12px;font-size:13px}
+.search-result-arrow{margin-left:auto;color:#006db6}
+.official-hero{position:relative;isolation:isolate;overflow:hidden;background:#173d53;color:white;min-height:550px;height:clamp(535px,calc(79dvh - 123px),645px)}
+.official-hero-image{position:absolute;inset:0;z-index:-2;background:url('/images/elbasan-city.jpg') center 54% / cover no-repeat}
+.official-hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#082d48f6 0%,#103e60e8 25%,#104c769e 48%,#17466324 73%,#11344b00 100%),linear-gradient(0deg,#102c4160,transparent 40%)}
+.official-hero-content{display:flex;align-items:center;height:100%;min-height:inherit;position:relative;padding:49px 0 65px}
+.official-hero-copy{max-width:760px}
+.official-hero-label{font-size:15px;font-weight:500;color:#dbeef9;margin-bottom:17px;letter-spacing:.015em}
+.official-hero h1{font:400 clamp(4.3rem,7.1vw,7rem)/.97 var(--display);letter-spacing:-.036em;color:#fff;max-width:820px}
+.official-hero-region{font:500 clamp(1.4rem,2.9vw,2.2rem)/1.3 var(--body);color:#b4e0f8;margin-top:15px}
+.official-hero-copy p{color:#f1f7fb;font-size:15px;line-height:1.85;max-width:590px;margin:19px 0 28px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:11px;align-items:center}
+.official-hero-copy .site-button[data-variant="default"]{background:#fff;color:#123a53;border-color:#fff}
+.official-hero-copy .site-button[data-variant="default"]:hover{background:#d8ebf6;color:#102f47}
+.official-hero-copy .site-button[data-variant="outline"]{color:#fff;background:transparent;border-color:#deeff9a8}
+.official-hero-copy .site-button[data-variant="outline"]:hover{background:#ffffff21}
+.official-photo-caption{position:absolute;right:0;bottom:27px;display:flex;align-items:center;gap:7px;color:white;background:#0b2c4380;backdrop-filter:blur(8px);padding:8px 11px;border-radius:3px;font-size:11px;font-weight:500}
+.location-ribbon{background:#fff;min-height:100px;border-bottom:1px solid var(--border);grid-template-columns:1fr 2fr}
+.ribbon-intro strong{font:600 20px/1.25 var(--body);color:#17384e;letter-spacing:-.02em}
+.ribbon-location span{font-weight:550;font-size:14px}
+.mission-band{padding:83px 0;background:#fff}
+.mission-heading h2{font-family:var(--display);font-weight:400;font-size:clamp(3.5rem,5.3vw,5.0rem);line-height:1.04;color:#172c3b}
+.mission-values h3{font:600 clamp(1.25rem,2.05vw,1.85rem)/1.2 var(--body);color:#1b374b}
+.mission-values>div{min-height:85px}
+.church-section{background:#f3f6f7}
+.church-full{background:transparent}
+.church-directory-tabs [data-slot="tabs-trigger"][data-state="active"]{color:#006db6;background:#e2f0fa;border-bottom-color:#006db6}
+.eyebrow{font-weight:700;letter-spacing:.095em;color:#006db6}
+.explore-icon,.belief-list article>span{background:#e6f2fb}
+.welcome-copy h2,.section-heading h2{font-family:var(--display);font-weight:400;font-size:clamp(3.1rem,4.65vw,4.7rem);line-height:1.05;color:#17384b}
+.impact-intro h2{font-family:var(--display);font-weight:400;font-size:clamp(2.8rem,4vw,3.9rem)}
+.impact-stats strong{font-family:var(--display);font-size:62px}
+.ministry-preview-grid{gap:25px 28px}
+.ministry-preview-copy h3{font-size:clamp(1.45rem,2vw,1.85rem);line-height:1.2}
+.ministry-preview-item:first-child .ministry-preview-copy h3{font-family:var(--display);font-weight:400;font-size:clamp(2.65rem,4vw,3.6rem)}
+.connection-copy h2{font-family:var(--display);font-weight:400;font-size:clamp(3.5rem,5.2vw,5.2rem)}
+.connection-copy h2 em{font-style:italic;color:#bae0f3;font-weight:400}
+.connection-copy .eyebrow{color:#b8daed}
+.cta-inner h2{font-family:var(--display);font-weight:400;font-size:clamp(3.0rem,4.7vw,4.5rem)}
+.cta-inner h2 em{color:#bae0f3;font-style:italic}
+.footer-brand .brand{width:238px;max-width:100%}
+.footer{background:#edf3f6}
+.pastor-copy h2{font:400 clamp(3.4rem,5vw,4.9rem)/1 var(--display)}
+.pastor-copy h2 em{font-style:italic}
+@media(max-width:1200px){
+ .brand{width:205px}.brand>span{padding-left:59px;font-size:8px}
+ .nav-inner{gap:15px}.main-navigation [data-slot="navigation-menu-list"]{gap:3px}
+ .main-navigation [data-slot="navigation-menu-trigger"],.main-navigation .nav-news{font-size:12px;padding-inline:8px}
+ .nav-actions{gap:6px}.utility-row>div{gap:15px}
+}
+@media(max-width:950px){
+ .main-navigation[data-slot="navigation-menu"]{display:none}
+ .nav-inner{min-height:76px}.official-hero{height:570px;min-height:570px}.official-hero h1{font-size:clamp(4.2rem,9vw,6.2rem)}
+ .official-hero-content{padding-block:50px 65px}.official-hero-copy{max-width:590px}
+}
+@media(max-width:680px){
+ .official-utility{font-size:9px}.utility-row{min-height:29px}.utility-row>div{gap:8px}
+ .utility-row>div>a:first-child,.utility-row>div>a:nth-child(2),.utility-row>div>a:nth-child(3){display:none}
+ .utility-row>span svg,.utility-language svg{width:12px;height:12px}
+ .nav-inner{min-height:69px;gap:9px}.brand{width:164px}.brand>span{padding-left:45px;letter-spacing:.13em;font-size:7.6px}
+ .nav-actions{gap:6px}.search-trigger[data-slot="button"]{width:36px;height:36px}
+ .official-hero{min-height:540px;height:calc(100dvh - 98px);max-height:630px}
+ .official-hero-image{background-position:64% center}
+ .official-hero::after{background:linear-gradient(90deg,#082d48ed,#123f62b0 70%,#143c5877),linear-gradient(0deg,#072b4570,transparent 50%)}
+ .official-hero-content{padding:42px 0 57px;align-items:center;min-height:inherit}
+ .official-hero-label{font-size:13px;margin-bottom:15px}
+ .official-hero h1{font-size:clamp(3.75rem,12.5vw,5.1rem);letter-spacing:-.04em}
+ .official-hero-region{font-size:1.45rem;margin-top:12px}
+ .official-hero-copy p{font-size:14px;line-height:1.7;margin:17px 0 24px;max-width:340px}
+ .official-photo-caption{font-size:10px;bottom:16px;padding:6px 9px}
+ .location-ribbon{min-height:0;padding:18px 0;gap:12px}.ribbon-intro strong{font-size:18px}
+ .ribbon-location span{font-size:12px}
+ .mission-band{padding:56px 0}.mission-heading h2{font-size:clamp(3rem,10vw,3.8rem)}
+ .mission-values>div{min-height:0;padding:16px 0}.mission-values h3{font-size:1.3rem}
+ .welcome-copy h2,.section-heading h2{font-size:clamp(3rem,10vw,3.9rem)}
+ .ministry-preview-copy h3{font-size:24px}.ministry-preview-item:first-child .ministry-preview-copy h3{font-size:2.8rem}
+ .connection-copy h2{font-size:3.6rem}.cta-inner h2{font-size:3.25rem}
+ .site-search-dialog[data-slot="dialog-content"]{padding:17px}
+}
+@media(max-width:375px){.brand{width:150px}.brand>span{padding-left:40px;font-size:7px}.official-hero h1{font-size:3.7rem}.ribbon-location span{font-size:11px}}
+.official-utility .utility-row{width:min(calc(100% - 112px),1320px)}
+.explore-links{padding:31px 0 32px}
+.explore-icon{width:50px;height:50px;flex-basis:50px;border-radius:5px;background:#e5f1f9}
+.explore-link h3{font-size:17px;color:#143c57;font-weight:650}
+.explore-link p{font-size:12px;line-height:1.5}
+.mission-description p{margin-bottom:12px}
+.mission-band{border-bottom:1px solid #dbe5ea}
+@media(max-width:1200px){.official-utility .utility-row{width:calc(100% - 72px)}}
+@media(max-width:680px){.official-utility .utility-row{width:calc(100% - 36px)}.location-ribbon{grid-template-columns:1fr;gap:12px;padding:17px 0 20px}.ribbon-inner{width:100%}.ribbon-location{padding:10px 8px;gap:6px}.ribbon-location:first-child{padding-left:0}.ribbon-location>svg:first-child{height:15px;width:15px}.ribbon-location>svg:last-child{height:12px;width:12px}.explore-links{grid-template-columns:1fr;padding:9px 0}.explore-icon{width:42px;height:42px;flex-basis:42px}}
+/* Regional church identity */
+:root {
+  --brand-gold: #e0a526;
+  --border: #d9dfe3;
+  --muted-foreground: #48535b;
+}
+.site-header { background: #fff; border-bottom: 1px solid #dbe2e6; box-shadow: none; }
+.nav-inner { min-height: 94px; gap: 28px; }
+.brand { width: 246px; }
+.brand>span { padding-left: 72px; color: #202b33; font-size: 9px; letter-spacing: .15em; }
+.main-navigation [data-slot="navigation-menu-list"] { gap: 5px; }
+.main-navigation [data-slot="navigation-menu-trigger"], .main-navigation .nav-news {
+  font: 600 12px/1.25 var(--body);
+  padding: 13px 10px;
+  height: 42px;
+  color: #24343f;
+  border-radius: 0;
+}
+.main-navigation [data-slot="navigation-menu-trigger"]:hover,
+.main-navigation [data-slot="navigation-menu-trigger"][data-state="open"],
+.main-navigation .nav-news:hover { background: transparent; color: var(--primary); }
+.main-navigation [data-slot="navigation-menu-content"].official-menu-panel { border-radius: 0; border-top: 3px solid var(--primary); }
+.nav-actions { gap: 8px; }
+.lang-switch[data-slot="button"] { border-radius: 0; padding: 0 6px; color: #263843; font-size: 12px; font-weight: 600; }
+.search-trigger[data-slot="button"] { border: 0; border-radius: 0; }
+a.nav-visit[data-slot="button"][data-variant="outline"] {
+  background: var(--primary);
+  border-color: var(--primary);
+  border-radius: 0;
+  font: 600 12px/1 var(--body);
+  height: 44px;
+  padding-inline: 17px;
+  gap: 13px;
+}
+.site-header .menu-toggle { border-radius: 0; }
+.site-button[data-slot="button"] {
+  border-radius: 0;
+  font: 600 13px/1.35 var(--body);
+  min-height: 49px;
+  padding: 14px 19px;
+  gap: 23px;
+  transform: none;
+  transition: background .18s ease, color .18s ease, border-color .18s ease;
+}
+.site-button[data-slot="button"] svg { width: 19px; height: 19px; }
+.site-button[data-slot="button"]:hover, .site-button[data-slot="button"]:active,
+.site-button[data-slot="button"]:hover svg { transform: none; }
+a.site-button[data-variant="outline"] { color: var(--primary); border-color: #a4bdcd; background: transparent; }
+a.site-button[data-variant="outline"]:hover { color: #fff; background: var(--primary); border-color: var(--primary); }
+.text-link { border: 0; text-decoration: underline; text-underline-offset: 5px; text-decoration-color: #9daeb8; }
+.text-link:hover { text-decoration-color: var(--primary); }
+.albania-map { position: relative; width: 100%; }
+.albania-map svg { display: block; width: 100%; height: auto; overflow: hidden; }
+.map-neighbors { stroke: #ffffff55; opacity: .7; }
+.map-country-shape { fill: #eff1ee; stroke: #d9c58e; stroke-width: 1.8; }
+.map-neighbor-labels { fill: #d8e8f1; font: 500 9px var(--body); pointer-events: none; }
+.map-country-name { fill: #516372; font: 600 19px var(--body); letter-spacing: 2px; pointer-events: none; }
+.map-town { cursor: pointer; outline: none; }
+.map-town-leader { stroke: #d0a03b; stroke-linejoin: round; stroke-linecap: round; }
+.map-town-pin { fill: #cc9219; stroke: white; stroke-width: 1.5; }
+.map-town-label { fill: #fff; stroke: #d5dce1; stroke-width: .7; }
+.map-town-text { font: 600 13px var(--body); fill: #1c3545; pointer-events: none; }
+.map-town:hover .map-town-label, .map-town:focus-visible .map-town-label { fill: #e0a526; stroke: #e0a526; }
+.map-town:hover .map-town-pin, .map-town:focus-visible .map-town-pin { fill: #006db6; stroke: #fff; stroke-width: 2.5; }
+.map-note { display: block; margin-top: 9px; color: #d6e5ef; font: 500 10px/1.5 var(--body); text-align: center; }
+.explore-links { gap: 0; padding: 22px 0; border-bottom: 1px solid var(--border); }
+.explore-link, .explore-link:first-child, .explore-link:last-child { background: none; padding: 10px 24px; gap: 15px; border-top: 0; }
+.explore-link:first-child { padding-left: 0; }
+.explore-link:last-child { padding-right: 0; }
+.explore-link h3 { font-size: 15px; color: var(--primary); font-weight: 600; letter-spacing: 0; }
+.explore-link:hover h3 { text-decoration: underline; text-underline-offset: 4px; }
+.explore-link p { font-size: 13px; margin-top: 7px; line-height: 1.55; }
+.eyebrow { font-weight: 600; letter-spacing: .075em; }
+.eyebrow::before { display: none; }
+.church-section { background: #f3f4f3; }
+.church-directory-panel { border: 0; border-radius: 0; }
+.church-directory-tabs [data-slot="tabs-trigger"] { border-radius: 0; }
+.church-directory-tabs [data-slot="tabs-trigger"][data-state="active"] { background: #fff; }
+.directory-location { color: var(--primary); }
+.connection-panel, .cta-inner, .connection-identity, .story-image, .ministry-preview-image, .portrait-wrap, .pastor-photo img, .page-hero-image { border-radius: 0; }
+.leadership-history img, .info-feature img, .official-menu-link, .site-search-dialog[data-slot="dialog-content"] { border-radius: 0!important; }
+.detail-card, .article-aside { border: 0; border-top: 3px solid var(--primary); border-radius: 0; background: #f3f5f5; }
+.visit-card[data-slot="card"] { border-radius: 0; border-top: 3px solid var(--primary); }
+.news-tabs[data-slot="tabs-list"], .resource-top [data-slot="tabs-list"] { border-radius: 0; }
+.round-arrow { border: 0; border-radius: 0; }
+.round-arrow:hover { background: transparent; }
+.connection-identity { background: none; border: 0; padding: 20px 0 20px 32px; border-left: 1px solid #ffffff38; }
+.ministry-preview-copy>svg { display: none; }
+.faith-card:hover { background: transparent; }
+.faith-card:hover h3 { color: var(--primary); }
+@media (max-width: 1250px) {
+  .nav-inner { gap: 17px; }
+  .brand { width: 217px; }
+  .brand>span { padding-left: 62px; }
+  .main-navigation [data-slot="navigation-menu-trigger"], .main-navigation .nav-news { padding-inline: 7px; font-size: 11px; }
+}
+@media (max-width: 950px) {
+  .nav-inner { min-height: 77px; }
+  .brand { width: 190px; }
+  .brand>span { padding-left: 52px; }
+}
+@media (max-width: 680px) {
+  .nav-inner { min-height: 70px; gap: 8px; }
+  .brand { width: 159px; }
+  .brand>span { padding-left: 44px; letter-spacing: .12em; font-size: 7px; }
+  .site-button[data-slot="button"] { padding: 12px 15px; gap: 13px; min-height: 46px; font-size: 12px; }
+  .explore-links { padding: 8px 0; }
+  .explore-link, .explore-link:first-child, .explore-link:last-child { padding: 14px 0; }
+  .connection-identity { padding: 24px 0 0; border-left: 0; border-top: 1px solid #ffffff38; }
+}
+@media (max-width: 375px) {
+  .brand { width: 141px; }
+  .brand>span { padding-left: 39px; }
+}
+
+/* Homepage and church directory */
+:root {
+  --navy: #083e69;
+  --brand-gold: #e0a526;
+  --paper: #f5f6f7;
+  --foreground: #172b3b;
+  --muted-foreground: #485b68;
+}
+.mission-band { padding: 65px 0 66px; }
+.mission-inner { grid-template-columns: 1fr 1.04fr; gap: 35px 70px; align-items: center; }
+.mission-heading h2 { font: 600 clamp(2.8rem, 4vw, 4.3rem)/1.05 var(--display); letter-spacing: -.035em; max-width: 650px; }
+.mission-description { margin-top: 19px; max-width: 575px; }
+.mission-description p { font-size: 15px; line-height: 1.78; margin: 0 0 13px; }
+.mission-description .text-link { margin-top: 5px; }
+.mission-photo { position: relative; margin: 0; min-width: 0; }
+.mission-photo img { width: 100%; aspect-ratio: 1.49; object-fit: cover; object-position: 51% 48%; }
+.mission-photo figcaption { font: 400 11px/1.3 var(--body); color: var(--muted-foreground); padding: 10px 0 0; }
+.mission-values { margin-top: 4px; }
+.mission-values>div { min-height: 74px; padding-block: 17px; gap: 13px; }
+.mission-values h3 { font: 600 clamp(1.3rem, 2.2vw, 1.75rem)/1.15 var(--display); letter-spacing: -.02em; color: #183b52; }
+.mission-values>div>svg { width: 29px; height: 29px; }
+.local-churches { background: #f3f6f8; padding-block: 76px 84px; }
+.local-churches .section-heading { margin-bottom: 34px; }
+.local-churches-layout { display: grid; grid-template-columns: 1.3fr .7fr; align-items: stretch; gap: 55px; }
+.local-churches-list { min-width: 0; display: flex; flex-direction: column; justify-content: center; }
+.local-church-row { display: grid; grid-template-columns: .76fr 1.24fr auto; gap: 24px; align-items: center; padding: 23px 0; border-bottom: 1px solid #c7d4db; }
+.local-church-row:first-child { border-top: 1px solid #c7d4db; }
+.local-church-row h3 { font: 600 clamp(1.85rem, 3.4vw, 2.5rem)/1.06 var(--display); letter-spacing: -.02em; color: #0c3d62; }
+.local-church-name p { color: #4c6270; font-size: 11px; line-height: 1.4; margin-top: 6px; }
+.local-church-row>p { font-size: 14px; line-height: 1.6; }
+.local-church-row>svg { color: var(--primary); transition: transform .2s ease; }
+.local-church-row:hover h3 { color: var(--primary); }
+.local-church-row:hover>svg { transform: translateX(4px); }
+.local-church-actions { display: flex; flex-wrap: wrap; gap: 22px; align-items: center; margin-top: 25px; }
+.local-church-actions .text-link { margin-top: 0; }
+.local-church-map { display: grid; place-items: center; padding: 15px 35px; background: #e3edf3; border: 1px solid #d2dfe8; min-width: 0; }
+.local-church-map .albania-map { max-width: 320px; }
+.local-church-map .albania-map svg { max-height: 398px; }
+.local-church-map .map-country-shape { fill: #fff; stroke: #88aabe; stroke-width: 1.5; }
+.local-church-map .map-neighbors { stroke: #8ba5b6; opacity: .55; }
+.local-church-map .map-neighbor-labels { fill: #517083; }
+.local-church-map .map-country-name { fill: #6b8190; }
+.local-church-map .map-town-label { stroke: #bacbd6; }
+.local-church-map .map-note { color: #4b6577; margin-top: 3px; }
+.visitor-guide { padding: 76px 0; border-bottom: 1px solid var(--border); background: #fff; }
+.visitor-guide-inner { display: grid; grid-template-columns: 1fr .86fr; gap: 90px; align-items: start; }
+.visitor-guide h2 { font: 600 clamp(2.7rem, 4.4vw, 4.25rem)/1.08 var(--display); color: #17384b; }
+.visitor-guide-inner>div:first-child p { margin: 17px 0 24px; max-width: 510px; }
+.visitor-guide-links { border-top: 2px solid var(--brand-gold); }
+.visitor-guide-links>div { border-bottom: 1px solid var(--border); padding: 17px 0 19px; }
+.visitor-guide-links h3 { font: 600 24px/1.2 var(--display); letter-spacing: -.02em; }
+.visitor-guide-links p { font-size: 14px; line-height: 1.62; margin-top: 8px; }
+.visitor-guide-links .text-link { margin-top: 9px; }
+.section-heading h2, .welcome-copy h2, .pastor-copy h2, .impact-intro h2, .connection-copy h2, .cta-inner h2 { font-weight: 600; }
+.section-heading h2 { font-size: clamp(2.6rem,4vw,4.15rem); letter-spacing: -.03em; }
+.section-heading p { line-height: 1.7; }
+.eyebrow { font-weight: 650; letter-spacing: .11em; font-size: 11px; color: #075e9e; }
+.welcome, .pastor-section, .ministry-preview, .news-preview, .faith-preview { padding-block: 76px; }
+.cta-inner { border-top: 4px solid var(--brand-gold); background: #093c62; }
+.cta-inner .site-button[data-variant="default"] { color: #0d344e; background: var(--brand-gold); border-color: var(--brand-gold); }
+.cta-inner .site-button[data-variant="default"]:hover { background: #f3bd4a; border-color: #f3bd4a; }
+@media (max-width: 1250px) {
+  .mission-inner { gap: 30px 43px; }
+  .local-churches-layout { gap: 32px; }
+  .local-church-row { gap: 12px; }
+  .visitor-guide-inner { gap: 60px; }
+}
+@media (max-width: 1100px) {
+  .main-navigation[data-slot="navigation-menu"] { display: none; }
+  .site-header .menu-toggle { display: inline-flex; }
+}
+@media (max-width: 950px) {
+  .mission-inner { gap: 24px 30px; }
+  .local-churches-layout { grid-template-columns: 1fr .65fr; gap: 22px; }
+  .local-church-row { grid-template-columns: 1fr auto; }
+  .local-church-row>p { grid-column: 1; grid-row: 2; }
+  .local-church-row>svg { grid-column: 2; grid-row: 1/3; }
+  .local-church-map { padding: 14px 18px; }
+  .visitor-guide-inner { gap: 36px; }
+}
+@media (max-width: 680px) {
+  .mission-band, .visitor-guide, .local-churches { padding-block: 53px; }
+  .mission-inner, .visitor-guide-inner { grid-template-columns: 1fr; gap: 23px; }
+  .mission-heading h2, .visitor-guide h2 { font-size: 3.2rem; line-height: 1.06; }
+  .mission-description p { font-size: 14px; }
+  .mission-photo img { aspect-ratio: 1.42; }
+  .mission-values { margin-top: 0; }
+  .mission-values>div { padding-block: 14px; }
+  .mission-values h3 { font-size: 1.6rem; }
+  .local-churches .section-heading { margin-bottom: 25px; }
+  .local-churches-layout { grid-template-columns: 1fr; gap: 30px; }
+  .local-church-row { padding-block: 17px; gap: 9px; }
+  .local-church-row h3 { font-size: 2.3rem; }
+  .local-church-actions { margin-top: 21px; gap: 17px; }
+  .local-church-map { padding: 17px 20px; }
+  .local-church-map .albania-map { max-width: 290px; }
+  .section-heading h2 { font-size: 3.1rem; }
+  .welcome, .pastor-section, .ministry-preview, .news-preview, .faith-preview { padding-block: 57px; }
+}
+@media (max-width: 375px) {
+}
+
+/* Contemporary architectural reference */
+:root {
+  --body: "Geist Variable", Arial, sans-serif;
+  --display: "Geist Variable", Arial, sans-serif;
+  --font-sans: "Geist Variable", Arial, sans-serif;
+  --font-heading: "Geist Variable", Arial, sans-serif;
+  --foreground: #161718;
+  --muted-foreground: #545658;
+  --paper: #f7f7f5;
+  --border: #dededc;
+  --reference-paper: #f7f4f2;
+  --ink: #101112;
+}
+html { scroll-padding-top: 100px; }
+.shell { width: min(calc(100% - 12.5vw), 1460px); }
+h1,h2,h3 { font-family: var(--body); letter-spacing:-.045em; }
+p { line-height: 1.65; }
+/* Shared navigation */
+.site-header { position:sticky; top:0; background:#fff; border-bottom:1px solid #ecebe8; }
+.site-header-home { position:absolute; inset:0 0 auto; background:transparent; border:none; }
+.site-header .nav-inner { min-height:90px; gap:2vw; }
+.church-brand { display:inline-flex; align-items:center; gap:10px; flex:none; font:600 18px/1.16 var(--body); letter-spacing:-.045em; white-space:nowrap; }
+.church-symbol { display:block; width:46px; height:46px; overflow:hidden; flex:none; }
+.church-symbol img { width:auto; max-width:none; height:100%; margin-left:-10px; }
+.church-brand small { display:block; font-size:10px; font-weight:500; text-transform:uppercase; letter-spacing:.23em; margin-top:5px; }
+.main-navigation[data-slot="navigation-menu"] { flex:1; justify-content:center; }
+.main-navigation [data-slot="navigation-menu-list"] { gap:clamp(14px,1.45vw,30px); }
+.main-navigation [data-slot="navigation-menu-item"] { position:static; }
+.main-navigation [data-slot="navigation-menu-trigger"], .main-navigation .nav-news {
+  position:relative; height:44px; font:500 15px/1.2 var(--body); letter-spacing:-.018em;
+  padding:0; color:var(--ink); background:transparent;
+}
+.main-navigation [data-slot="navigation-menu-trigger"] svg { margin:0 0 0 5px; width:13px; height:13px; color:#616267; }
+.main-navigation [data-slot="navigation-menu-trigger"], .main-navigation .nav-news {
+  display:inline-flex; align-items:center; justify-content:center; gap:5px;
+  color:#353535; transition:color .2s ease;
+}
+.main-navigation [data-slot="navigation-menu-trigger"] svg {
+  top:0; margin:0; color:currentColor; transition:transform .22s ease;
+}
+.main-navigation [data-slot="navigation-menu-trigger"][data-state="open"] svg { transform:rotate(180deg); }
+.main-navigation :is(.nav-news,[data-slot="navigation-menu-trigger"])::after {
+  content:""; position:absolute; inset:auto 0 4px; height:1.5px;
+  background:currentColor; transform:scaleX(0); transform-origin:left;
+  transition:transform .24s var(--ease);
+}
+.main-navigation :is(.nav-news,[data-slot="navigation-menu-trigger"]):is(:hover,:focus-visible,.active,.nav-current,[data-state="open"]) {
+  color:#111; background:transparent;
+}
+.main-navigation :is(.nav-news,[data-slot="navigation-menu-trigger"]):is(:hover,:focus-visible,.active,.nav-current,[data-state="open"])::after {
+  transform:scaleX(1);
+}
+.main-navigation:has(:is(.nav-news,[data-slot="navigation-menu-trigger"]):is(:hover,:focus-visible,[data-state="open"]))
+  :is(.nav-news.active,.nav-current):not(:hover,:focus-visible,[data-state="open"])::after { transform:scaleX(0); }
+.menu-pages .official-menu-link svg { transition:transform .22s ease; }
+.menu-pages .official-menu-link:hover svg { transform:translateX(3px); }
+.main-navigation [data-slot="navigation-menu-content"].official-menu-panel {
+  left:50%; translate:-50% 0; width:630px; padding:12px; border:1px solid #0001;
+  display:grid; grid-template-columns: .77fr 1.23fr; gap:15px;
+  border-radius:20px; background:white; box-shadow:0 18px 58px #18191920;
+  animation:none;
+}
+.menu-photo { position:relative; border-radius:12px; overflow:hidden; display:flex; align-items:end; padding:20px; isolation:isolate; background:#171717; }
+.menu-photo img { position:absolute; inset:0; height:100%; object-fit:cover; opacity:.73; z-index:-1; }
+.menu-photo strong { color:white; font:500 29px/1.15 var(--body); letter-spacing:-.04em; }
+.menu-pages { padding:4px 4px 4px 0; }
+.menu-pages .official-menu-link { padding:14px 12px!important; border-radius:10px!important; }
+.menu-pages .official-menu-link:hover,.menu-pages .official-menu-link:focus { background:#f5f4f1; }
+.official-menu-link strong { font:550 16px/1.25 var(--body); color:#171717; }
+.official-menu-link small { font:400 13px/1.4 var(--body); color:#636468; }
+.official-menu-link svg { color:var(--ink); }
+.nav-actions { gap:12px; }
+.header-language { display:flex; gap:6px; align-items:center; font-size:13px; font-weight:500; min-height:40px; }
+.search-trigger[data-slot="button"] { width:36px; height:36px; border-radius:50%; color:var(--ink); }
+a.nav-visit[data-slot="button"][data-variant="outline"] {
+  font:500 15px/1.25 var(--body); background:var(--ink); color:white; border:0;
+  padding:0 21px; height:46px; gap:12px; border-radius:99px;
+}
+a.nav-visit[data-slot="button"][data-variant="outline"]:hover { background:#323334; }
+.site-header .menu-toggle { border:0; color:var(--ink); }
+.mobile-sheet[data-slot="sheet-content"] {
+  inset:0; width:100%; max-width:none; height:100dvh; border:0;
+  overflow-y:auto; overscroll-behavior:contain; display:block;
+  padding:calc(26px + env(safe-area-inset-top)) 6vw calc(28px + env(safe-area-inset-bottom));
+}
+.mobile-sheet [data-slot="sheet-title"] { font:550 22px/1.2 var(--body); letter-spacing:-.035em; }
+.mobile-sheet>button { right:5vw; top:calc(16px + env(safe-area-inset-top)); width:44px; height:44px; }
+.mobile-sheet nav { margin:28px 0; border-top:1px solid var(--border); }
+.mobile-sheet nav>a,.mobile-sheet summary {
+  display:flex; align-items:center; justify-content:space-between;
+  cursor:pointer; font:480 22px/1.25 var(--body); letter-spacing:-.035em; padding:17px 0;
+}
+.mobile-sheet details { border-bottom:1px solid var(--border); }
+.mobile-sheet summary::-webkit-details-marker { display:none; }
+.mobile-sheet summary::after {
+  content:""; width:10px; height:10px; margin-right:5px;
+  border:solid currentColor; border-width:0 1.5px 1.5px 0;
+  transform:rotate(45deg); transition:transform .2s ease;
+}
+.mobile-sheet details[open] summary::after { transform:rotate(225deg); }
+.mobile-sheet details a {
+  display:flex; justify-content:space-between; align-items:center;
+  font-size:17px; padding:12px 0 12px 15px; color:#434343;
+}
+.mobile-sheet details a:last-child { margin-bottom:12px; }
+.mobile-sheet .site-button { width:100%; }
+.site-button[data-slot="button"] { min-height: 48px; border-radius: 12px; font: 500 15px/1.2 var(--body); padding-inline: 21px; gap: 10px; }
+a.site-button[data-variant="default"], button.site-button[data-variant="default"] { color: #fff; background: var(--ink); border-color: var(--ink); }
+a.site-button[data-variant="default"]:hover, button.site-button[data-variant="default"]:hover { color:#fff; background:#363738; border-color:#363738; }
+a.site-button[data-variant="outline"] { color: var(--ink); border: 1.5px solid #393939; background: #fff; }
+a.site-button[data-variant="outline"]:hover { color: var(--ink); background: #e7e6e3; border-color: #151515; }
+.homepage-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--reference-paper);
+  padding-top: 78px;
+  color: var(--ink);
+}
+.homepage-hero-image {
+  position: absolute;
+  inset: 0 0 auto;
+  width: 100%;
+  height: auto;
+  min-height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  z-index: -2;
+}
+.homepage-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(0deg,var(--reference-paper) 0%,#f7f4f2fa 5%,#f7f4f200 24%);
+  pointer-events: none;
+}
+.homepage-hero-content { display: flex; align-items: center; min-height: clamp(445px, 34vw, 565px); padding-block: 40px 50px; }
+.homepage-hero-copy { width: min(100%, 635px); }
+.homepage-hero-kicker { color: #383a3c; font: 500 11px/1.5 var(--body); text-transform: uppercase; letter-spacing: .34em; margin-bottom: 29px; }
+.homepage-hero h1 {
+  color: var(--ink);
+  font: 450 clamp(3.65rem, 5.62vw, 5.9rem)/.99 var(--body);
+  letter-spacing: -.055em;
+  max-width: 650px;
+  text-wrap: initial;
+}
+.homepage-hero-description { color: #505153; font: 400 clamp(1.1rem,1.52vw,1.5rem)/1.4 var(--body); max-width: 540px; margin: 28px 0 30px; }
+.homepage-hero .hero-actions { gap: 22px; }
+.homepage-hero .site-button[data-variant="default"],
+.homepage-hero .site-button[data-variant="outline"] { min-height: 55px; min-width: clamp(205px,15.25vw,255px); padding: 15px 27px; border-radius: 15px; font: 500 16px/1.2 var(--body); gap: 11px; }
+.homepage-hero .site-button[data-variant="default"] { background: var(--ink); border-color:var(--ink); color: white; }
+.homepage-hero .site-button[data-variant="default"]:hover { background: #323436; border-color: #323436; }
+
+
+.homepage-hero .site-button svg { width: 19px; height: 19px; }
+.homepage-hero a:focus-visible { outline-color: var(--primary); }
+.homepage-details { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); padding: 20px 0 33px; gap: 0; }
+.homepage-detail { display: flex; align-items: center; gap: clamp(12px,2.05vw,30px); min-width: 0; padding: 3px 23px 3px 29px; border-right: 1px solid #aaa8a6; }
+.homepage-detail:first-child { padding-left: 0; }
+.homepage-detail:last-child { border: 0; padding-right: 0; }
+.homepage-detail>svg { color: var(--ink); flex-shrink: 0; }
+.homepage-detail strong { display: block; font: 500 clamp(.89rem,1.13vw,1.14rem)/1.28 var(--body); color: var(--ink); letter-spacing: -.018em; }
+.homepage-detail small { display: block; font: 400 clamp(.74rem,1.03vw,.98rem)/1.35 var(--body); color: #515153; margin-top: 5px; }
+.homepage-detail:hover strong { color: var(--primary); }
+.homepage-features { background: var(--reference-paper); padding: 22px 0 52px; }
+.homepage-feature-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 23px; }
+.homepage-feature { display: flex; position: relative; overflow: hidden; isolation: isolate; width: 100%; min-width: 0; height: clamp(155px,10.8vw,184px); align-items: flex-end; color: #fff; border-radius: 17px; background:#242322; }
+.homepage-feature>img { position: absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position: center; z-index:-2; transition:transform .45s ease; }
+.homepage-feature:nth-child(2)>img { filter:saturate(.3); }
+.homepage-feature:nth-child(3)>img { object-position: 50% 69%; }
+.homepage-feature::after { content:""; position: absolute; inset:0; z-index:-1; background: linear-gradient(0deg,#0b0b0be8,#10101076 45%,#18181821); }
+.homepage-feature-copy { display: flex; justify-content:space-between; align-items:flex-end; width:100%; gap:13px; padding:24px 32px; }
+.homepage-feature-copy h2 { color:white; font: 500 clamp(1.25rem,1.8vw,1.55rem)/1.15 var(--body); letter-spacing:-.025em; }
+.homepage-feature-copy p { color:#f3f3f3; font: 400 13px/1.4 var(--body); margin:6px 0 0; }
+.homepage-feature-copy>svg { flex-shrink:0; margin-bottom:3px; transition:transform .2s ease; }
+.homepage-feature:hover>img { transform:scale(1.04); }
+.homepage-feature:hover .homepage-feature-copy>svg { transform:translateX(4px); }
+.mission-heading h2,.visitor-guide h2,.section-heading h2,.welcome-copy h2,.pastor-copy h2,.impact-intro h2,.connection-copy h2,.cta-inner h2 { font-family: var(--body); font-weight: 500; letter-spacing: -.05em; color: var(--ink); }
+.mission-heading h2,.section-heading h2,.visitor-guide h2 { font-size: clamp(2.4rem,4vw,3.8rem); }
+.mission-values h3 { font-family: var(--body); font-weight: 500; letter-spacing: -.025em; font-size: clamp(1.18rem,1.7vw,1.5rem); color: var(--ink); }
+.local-churches { background:#f4f4f2; }
+.local-church-row h3 { font-family: var(--body); font-weight: 500; font-size: clamp(1.6rem,2.85vw,2.2rem); color: var(--ink); }
+.local-church-map { border-radius: 16px; background: #e9eef1; border: 0; }
+.mission-photo img,.portrait-wrap,.pastor-photo img,.story-image,.ministry-preview-image,.page-hero-image { border-radius: 14px; }
+.connection-panel,.cta-inner { border-radius: 16px; }
+.connection-copy h2,.cta-inner h2 { color:#fff; }
+.connection-copy h2 em,.cta-inner h2 em { font-style: normal; color: #dddecf; }
+.pastor-copy h2 em { font-style: normal; }
+.cta-inner { border-top:0; }
+.cta-inner .site-button[data-variant="default"] { background:#e0a526; color:#171717; border-color:#e0a526; }
+.text-link { font-weight: 500; }
+.eyebrow { color: #416275; font-size: 11px; letter-spacing: .12em; }
+.page-hero h1,.page-hero h1 em { font-family: var(--body); font-weight: 500; letter-spacing: -.055em; }
+@media(max-width: 1230px) {
+  .nav-inner { gap:16px; }
+  .site-header .brand { width:198px; }
+  .site-header .brand>span { padding-left:58px; font-size:7px; }
+  .main-navigation [data-slot="navigation-menu-list"] { gap:12px; }
+  .main-navigation [data-slot="navigation-menu-trigger"],.main-navigation .nav-news { font-size:14px; }
+  .nav-actions { gap:6px; }
+  a.nav-visit[data-slot="button"][data-variant="outline"] { padding-inline:16px; font-size:13px; }
+  .homepage-detail { padding-inline:18px; gap:15px; }
+  .homepage-detail>svg { width:28px; height:28px; }
+}
+@media(max-width:1100px) {
+  .main-navigation[data-slot="navigation-menu"] { display:none; }
+  .site-header .menu-toggle { display:inline-flex; }
+  .homepage-hero-content { min-height:450px; }
+  .homepage-hero-copy { width:min(100%,530px); }
+  .homepage-hero-image { height:100%; object-fit:cover; object-position:top center; }
+  .homepage-hero::after { background:linear-gradient(0deg,var(--reference-paper) 0%,#f7f4f2f5 9%,#f7f4f200 30%),linear-gradient(90deg,#f7f4f277,transparent 60%); }
+  .homepage-details { padding-block:16px 25px; }
+  .homepage-feature-grid { gap:16px; }
+  .homepage-feature-copy { padding:20px; }
+}
+@media(max-width:800px) {
+  .shell { width:calc(100% - 48px); }
+  .homepage-hero-image { width:100%; height:100%; object-fit:cover; object-position:61% 0; }
+  .homepage-hero::after { background:linear-gradient(0deg,var(--reference-paper) 0%,#f7f4f2f8 9%,#f7f4f200 33%),linear-gradient(90deg,#f7f4f2e8, #f7f4f280 54%,transparent); }
+  .homepage-details { grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px 15px; }
+  .homepage-detail:nth-child(2) { border:0; padding-right:0; }
+  .homepage-detail:nth-child(3) { padding-left:0; }
+  .homepage-detail strong { font-size:15px; }
+  .homepage-detail small { font-size:12px; }
+  .homepage-feature { height:165px; }
+  .homepage-feature-copy { padding:16px; }
+  .homepage-feature-copy p { font-size:12px; }
+}
+@media(max-width: 680px) {
+  html { scroll-padding-top:84px; }
+  .shell { width:calc(100% - 36px); }
+  .nav-inner { min-height:72px; gap:12px; }
+  .site-header .brand { width:178px; }
+  .site-header .brand>span { padding-left:51px; font-size:7px; }
+  .nav-actions { gap:7px; }
+  .header-language { font-size:12px; }
+  .search-trigger[data-slot="button"] { width:29px; height:33px; }
+  .homepage-hero { padding-top:72px; }
+  .homepage-hero-content { min-height:470px; padding-block:47px 40px; }
+  .homepage-hero-copy { max-width:390px; }
+  .homepage-hero-image { height:100%; width:100%; object-fit:cover; object-position:58% top; opacity:.66; }
+  .homepage-hero::after { background:linear-gradient(0deg,var(--reference-paper) 0%,#f7f4f2f7 16%,#f7f4f200 45%),linear-gradient(90deg,#f7f4f2eb,#f7f4f2c9 46%,#f7f4f23b); }
+  .homepage-hero-kicker { font-size:10px; letter-spacing:.24em; margin-bottom:22px; }
+  .homepage-hero h1 { font-size:clamp(3.15rem,11vw,4.1rem); line-height:1.01; }
+  .homepage-hero-description { font-size:17px; margin:20px 0 24px; max-width:315px; }
+  .homepage-hero .hero-actions { gap:10px; }
+  .homepage-hero .site-button[data-variant="default"], .homepage-hero .site-button[data-variant="outline"] { min-height:48px; min-width:0; padding:13px 15px; border-radius:12px; font-size:13px; gap:8px; }
+  .homepage-hero .site-button svg { width:16px; height:16px; }
+  .homepage-details { gap:20px 11px; padding:0 0 25px; }
+  .homepage-detail { gap:9px; padding-inline:8px 5px; align-items:flex-start; }
+  .homepage-detail>svg { width:23px; height:23px; flex-shrink:0; margin-top:2px; }
+  .homepage-detail strong { font-size:13px; line-height:1.2; }
+  .homepage-detail small { font-size:11px; line-height:1.35; }
+  .homepage-features { padding:10px 0 35px; }
+  .homepage-feature-grid { grid-template-columns:1fr; gap:12px; }
+  .homepage-feature { height:clamp(155px,45vw,220px); border-radius:14px; }
+  .homepage-feature-copy { padding:20px; }
+  .homepage-feature-copy h2 { font-size:1.4rem; }
+  .homepage-feature-copy p { font-size:13px; }
+  .site-button[data-slot="button"] { font-size:13px; padding-inline:16px; }
+  .mission-heading h2,.visitor-guide h2,.section-heading h2 { font-size:2.6rem; }
+}
+@media(max-width: 375px) {
+  .site-header .brand { width:151px; }
+  .site-header .brand>span { padding-left:44px; }
+  .nav-inner { gap:6px; }
+  .nav-actions { gap:4px; }
+}
+
+/* Editorial pages */
+:root { --primary:#242424; --ring:#595959; --accent:#eeedea; --accent-foreground:#161616; --green:#152531; --muted-foreground:#53565a; }
+.homepage-hero-kicker { letter-spacing:.25em; }
+.homepage-hero-description { max-width:24em; }
+.homepage-features { padding-bottom:clamp(45px,6vw,100px); }
+.homepage-feature-copy h2 { font-size:clamp(20px,1.48vw,25px); }
+main section:not(.homepage-hero) h2 { font-weight:480; letter-spacing:-.05em; line-height:1.08; }
+:where(.page-hero,.long-article,.detail-section,.info-feature,.beliefs-section,.contact-layout,.resource-section,.timeline-section,.other-churches) h3 { font-weight:530; }
+.page-hero { padding:clamp(44px,6vw,96px) 0; gap:6vw; }
+.page-hero h1,.page-hero h1 em { color:var(--ink); font-size:clamp(42px,5vw,84px); font-weight:460; line-height:1.05; text-wrap:balance; }
+.page-hero p { font-size:clamp(17px,1.4vw,22px); line-height:1.5; max-width:54ch; }
+.page-hero-image { height:clamp(275px,26vw,440px); }
+.breadcrumbs { font-size:14px; gap:14px; }
+.breadcrumbs a { color:#262729; }
+.eyebrow { font-weight:550; font-size:11px; letter-spacing:.19em; color:#55595c; margin-bottom:20px; }
+.text-link { font-size:15px; color:#1b2227; text-decoration-color:#b5b5b5; }
+.welcome { padding-block:clamp(60px,7.5vw,120px); gap:8vw; }
+.welcome-copy h2,.pastor-copy h2,.connection-copy h2,.cta-inner h2 { font-size:clamp(38px,4vw,66px); }
+.portrait-wrap img { aspect-ratio:1.54; }
+.welcome-copy p,.pastor-copy p,.visitor-guide-inner>div:first-child p { font-size:clamp(16px,1.22vw,19px); margin:16px 0; }
+.section-heading { align-items:center; }
+.section-heading p { font-size:16px; max-width:47ch; }
+.local-churches { background:#f5f4f1; }
+.local-church-map { background:#e9e7e1; border-radius:20px; }
+.local-church-map .map-country-shape { stroke:#aba99f; }
+.local-church-row { border-color:#d3d1ce; }
+.local-church-name p { color:#696866; font-size:13px; }
+.local-church-row>p { font-size:16px; }
+.local-church-row>svg { color:var(--ink); }
+.ministry-preview { border:0; }
+.ministry-preview-grid { grid-template-columns:1fr 1fr; gap:26px 5vw; }
+.ministry-preview-item>a { grid-template-columns: .65fr 1.35fr; gap:22px; }
+.ministry-preview-copy p,.story-card [data-slot="card-description"],.news-preview .story-grid>div:not(:first-child) .story-card [data-slot="card-description"] { font-size:15px; line-height:1.55; }
+.ministry-preview-copy h3,.story-card h3,.news-preview .story-grid>div:not(:first-child) .story-card h3 { font-weight:500; font-size:clamp(22px,1.75vw,30px); }
+.ministry-preview-item:first-child .ministry-preview-copy h3,.news-preview .story-grid>div:first-child h3 { font-size:clamp(29px,2.8vw,46px); font-weight:500; }
+.ministry-preview-copy .text-link,.story-footer[data-slot="card-content"] { font-size:14px; color:var(--ink); }
+.pastor-section { border-top:1px solid var(--border); }
+.pastor-photo img { aspect-ratio:1.45; }
+.news-preview { background:#f5f4f1; }
+.story-meta { font-size:13px; }
+.story-meta span:first-child { color:#484a4b; font-weight:550; }
+.news-preview .story-grid { gap:24px 5vw; }
+.visitor-guide-links { border-color:#282928; border-width:1px 0 0; }
+.visitor-guide-links h3 { font-size:25px; letter-spacing:-.035em; font-weight:500; }
+.visitor-guide-links p,.faith-card p { font-size:16px; }
+.faith-preview { border:0; }
+.faith-grid { gap:3vw; }
+.faith-card h3 { font-weight:500; }
+.connection-panel { background:#18252e; padding:clamp(32px,5vw,80px); }
+.connection-identity>div:not([data-slot="separator"]) { font-size:16px; }
+.connection-copy .site-button[data-variant="default"] { background:white; color:#181919; border-color:white; }
+.cta-section { padding:0; }
+.cta-inner { padding:clamp(52px,6vw,96px) 0; border-radius:0; background:white; border-top:1px solid var(--border); }
+.cta-inner h2 { color:var(--ink); max-width:22ch; }
+.cta-inner .site-button[data-variant="default"] { background:var(--ink); color:white; border-color:var(--ink); }
+.footer { background:#f5f4f1; padding-top:64px; }
+.footer-main { padding-bottom:52px; }
+.footer-brand p { margin-top:20px; font-size:15px; }
+.footer-main>div:not(:first-child)>a { color:#535454; font-size:15px; margin-top:13px; }
+.footer h4 { font-size:16px; font-weight:550; }
+.footer-bottom { font-size:13px; padding:24px 0; }
+.footer-bottom summary { cursor:pointer; }
+.footer-bottom details { max-width:55ch; }
+.footer-bottom details span { display:block; margin-top:12px; }
+.article-aside,.detail-card,.visit-card[data-slot="card"] { background:#f6f5f3; border:0; border-radius:18px; padding:clamp(22px,3vw,44px); }
+.visit-card[data-slot="card"] { box-shadow:none; }
+.visit-form :is(input,select,textarea) { background:white; border-color:#d9d8d4; border-radius:9px; }
+.visit-form [data-slot="field-label"] { font-size:14px; }
+.contact-info>a,.detail-card>svg,.article-aside>svg,.resource-row>svg,.round-arrow { color:var(--ink); }
+.sticky-intro,.article-aside { top:110px; }
+.belief-list article>span { display:none; }
+.belief-list article p,.resource-row p,.long-article p,.long-article ul { font-size:17px; }
+.news-tabs[data-slot="tabs-list"],.resource-top [data-slot="tabs-list"] { background:transparent; padding:0; gap:6px; }
+.news-tabs [data-slot="tabs-trigger"],.resource-top [data-slot="tabs-trigger"] { font:500 14px/1.35 var(--body); border-radius:30px; border:1px solid #d8d8d6; padding:10px 17px; }
+:is(.news-tabs,.resource-top,.church-directory-tabs) [data-slot="tabs-trigger"][data-state="active"] { color:white; background:var(--ink); border-color:var(--ink); box-shadow:none; }
+.church-directory-panel { border-radius:18px; background:var(--paper); }
+.church-directory-tabs [data-slot="tabs-trigger"] { padding:17px 12px; border:0; border-radius:10px; }
+.church-directory-tabs [data-slot="tabs-trigger"]:first-child { border:0; }
+.directory-info h3 { font-weight:480; font-size:clamp(38px,4vw,60px); }
+.directory-info p { font-size:16px; }
+@media(max-width:1300px) {
+  .main-navigation [data-slot="navigation-menu-list"] { gap:14px; }
+  .main-navigation [data-slot="navigation-menu-trigger"],.main-navigation .nav-news { font-size:14px; }
+  .church-brand { font-size:16px; gap:7px; }
+  .site-header .nav-inner { gap:14px; }
+  .nav-actions { gap:6px; }
+  .main-navigation [data-slot="navigation-menu-trigger"] svg { margin-left:2px; }
+}
+@media(max-width:1190px) {
+  .main-navigation[data-slot="navigation-menu"] { display:none; }
+  .site-header .menu-toggle { display:inline-flex; }
+  .ministry-preview-item>a { grid-template-columns:1fr; }
+  .footer-main { grid-template-columns:1.2fr .8fr; }
+}
+@media(max-width:950px) {
+  .news-preview .story-grid,.ministry-preview-grid { grid-template-columns:1fr 1fr; }
+  .news-preview .story-grid>div:not(:first-child) .story-image { min-height:0; }
+  .visitor-guide-inner,.pastor-section,.welcome { gap:32px; }
+}
+@media(max-width:680px) {
+  .site-header .nav-inner { min-height:72px; gap:6px; }
+  .church-brand { font-size:15px; gap:6px; }
+  .church-brand small { font-size:8px; }
+  .church-symbol { width:34px; height:34px; }
+  .church-symbol img { margin-left:-7px; }
+  .nav-actions { gap:3px; }
+  .header-language svg { display:none; }
+  .homepage-hero-kicker { font-size:9px; letter-spacing:.17em; }
+  .homepage-hero-description { max-width:300px; }
+  .ministry-preview-grid,.news-preview .story-grid { grid-template-columns:1fr; gap:28px; }
+  .ministry-preview-item:first-child,.news-preview .story-grid>div:first-child { grid-row:auto; }
+  .news-preview .story-grid>div:not(:first-child) .story-image { height:200px; }
+  .article-aside,.sticky-intro { position:static; }
+  main .long-article h2 { font-size:clamp(28px,7.6vw,37px); }
+  .site-button[data-slot="button"] { max-width:100%; white-space:normal; }
+  .footer-main { grid-template-columns:1fr 1fr; gap:28px 14px; }
+  .footer-brand,.footer-main>div:last-child { grid-column:1/-1; }
+  .footer-bottom { flex-direction:column; gap:12px; }
+  .footer-brand p { max-width:38ch; }
+  .local-church-row>p { font-size:15px; }
+  .church-directory-tabs [data-slot="tabs-trigger"] { padding:12px 3px; }
+  .connection-panel { padding:28px 22px; }
+  .cta-inner { align-items:start; }
+  .page-hero h1,.page-hero h1 em { font-size:clamp(36px,10.5vw,52px); overflow-wrap:anywhere; }
+  .page-hero { padding:36px 0; }
+}
+@media(max-width:370px) {
+  .site-header .church-brand { font-size:13px; }
+  .site-header .church-symbol { width:29px; height:29px; }
+  .site-header .church-symbol img { margin-left:-6px; }
+  .site-header .search-trigger[data-slot="button"] { width:26px; }
+  .nav-actions { gap:0; }
+}
+
+.visit-locations { padding:40px 0 52px; border-bottom:1px solid var(--border); }
+.visit-locations h2 { font-size:clamp(28px,2.6vw,42px); margin-bottom:24px; }
+.visit-locations>div { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
+.visit-locations a {
+  display:flex; align-items:center; gap:16px; padding:24px;
+  border-radius:15px; background:#f4f3f0; transition:background .2s ease;
+}
+.visit-locations a:hover { background:#eae8e4; }
+.visit-locations a>svg:last-child { margin-left:auto; transition:transform .2s ease; }
+.visit-locations a:hover>svg:last-child { transform:translateX(3px); }
+.visit-locations span { font-size:22px; font-weight:500; letter-spacing:-.03em; }
+.visit-locations small { display:block; font:400 14px/1.5 var(--body); letter-spacing:0; color:#535353; }
+.church-location { display:grid; grid-template-columns:1fr 1.25fr; align-items:center; gap:5vw; padding:54px 0; border-bottom:1px solid var(--border); }
+.church-location h2,.congregation-intro h2 { font-size:clamp(34px,3.5vw,54px); }
+.church-location p,.congregation-intro p { margin:16px 0; font-size:17px; }
+.church-location .town-map { display:block; width:100%; height:340px; border-radius:16px; border:1px solid var(--border); background:#f4f3f0; }
+.location-actions { display:flex; flex-wrap:wrap; gap:16px 24px; margin-top:24px; }
+.location-actions a:last-child { display:inline-flex; align-items:center; gap:8px; font-weight:500; min-height:44px; }
+.congregation-intro { padding-block:64px; }
+.congregation-intro>div { max-width:760px; }
+@media(max-width:850px) {
+  .visit-locations>div,.church-location { grid-template-columns:1fr; gap:12px; }
+  .visit-locations { padding:28px 0; }
+  .visit-locations a { padding:16px 20px; }
+  .church-location { padding:34px 0; gap:24px; }
+  .church-location .town-map { height:285px; }
+}
+
+.town-map { isolation:isolate; }
+.town-marker { background:#171717; border:4px solid white; border-radius:50%; box-shadow:0 0 0 9px #19191929,0 2px 6px #0004; }
+.town-map .leaflet-control-attribution a { color:#222; }
+
+/* Blog index, previews and reading view */
+.blog-page, .blog-reader { padding-block:clamp(36px,4vw,68px) clamp(64px,7vw,112px); }
+.blog-preview { padding-block:clamp(54px,6vw,96px); background:#f7f6f3; }
+.blog-heading { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:20px; margin-bottom:32px; }
+.blog-heading h1 { font-size:clamp(44px,4.8vw,78px); font-weight:470; letter-spacing:-.062em; }
+.blog-heading h2 { font-size:clamp(32px,3.4vw,54px); }
+.blog-heading .text-link { margin:0; }
+.blog-filters { display:flex; flex-wrap:wrap; gap:6px; }
+.blog-filters button {
+  padding:10px 15px; border-radius:32px; font:500 14px/1.3 var(--body);
+  color:#484848; transition:background .2s,color .2s;
+}
+.blog-filters button:hover { background:#f2f1ee; }
+.blog-filters button[aria-pressed=true] { background:#171717; color:white; }
+.post-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:48px 26px; }
+.post-link { display:flex; flex-direction:column; min-width:0; }
+.post-image { position:relative; overflow:hidden; border-radius:16px; background:#eeeae5; aspect-ratio:1.65; }
+.post-image img { width:100%; height:100%; object-fit:cover; transition:transform .55s var(--ease); }
+.post-logo { display:grid; place-items:center; background:#182a39; }
+.post-logo img { width:68%; max-width:420px; height:auto; object-fit:contain; }
+.post-link:hover img { transform:scale(1.035); }
+.post-summary { display:flex; flex-direction:column; align-items:start; flex:1; padding-top:22px; }
+.post-meta { display:flex; flex-wrap:wrap; gap:8px; align-items:center; font:500 13px/1.4 var(--body); color:#605e58; }
+.post-meta span+span { font-weight:400; }
+.post-meta span+span::before { content:'·'; margin-right:8px; }
+main .post-link .post-summary h2 { margin:11px 0; font-size:clamp(23px,2vw,34px); line-height:1.15; letter-spacing:-.038em; font-weight:530; text-wrap:pretty; }
+.post-summary p { font-size:16px; line-height:1.5; margin-bottom:20px; }
+.post-action, .blog-back { display:inline-flex; align-items:center; gap:10px; font-size:15px; font-weight:500; }
+.post-action { margin-top:auto; }
+.post-action svg { transition:transform .22s ease; }
+.post-link:hover .post-action svg { transform:translateX(5px); }
+.post-feature {
+  position:relative; isolation:isolate; overflow:hidden; border-radius:22px;
+  color:white; background:#252722; min-height:clamp(390px,33vw,510px);
+  justify-content:end; padding:clamp(30px,4vw,66px); margin-bottom:40px;
+}
+.post-feature .post-image { position:absolute; inset:0; aspect-ratio:auto; z-index:-2; }
+.post-feature::after {
+  content:""; position:absolute; inset:0; z-index:-1;
+  background:linear-gradient(90deg,#0b151bdd,#111b2155 64%,transparent),linear-gradient(0deg,#10161b80,transparent 75%);
+}
+.post-feature .post-summary { flex:none; padding:0; max-width:610px; }
+.post-feature .post-meta { color:#fff; text-transform:uppercase; font-size:11px; letter-spacing:.2em; }
+main .post-feature .post-summary h2 { font-size:clamp(40px,4.2vw,70px); font-weight:460; letter-spacing:-.05em; line-height:1.03; margin:18px 0; text-wrap:balance; }
+.post-feature p { color:white; max-width:49ch; font-size:clamp(16px,1.3vw,20px); }
+.post-feature .post-action { background:white; border-radius:30px; padding:13px 21px; color:#181818; }
+.blog-page .post-grid { grid-template-columns:repeat(4,minmax(0,1fr)); }
+.blog-reader article>header { max-width:920px; margin:auto; text-align:center; }
+.blog-back { margin-bottom:40px; }
+.blog-back svg { transform:rotate(180deg); }
+.blog-back:hover { text-decoration:underline; text-underline-offset:5px; }
+.blog-reader header .post-meta { justify-content:center; }
+.blog-reader h1 { font-size:clamp(40px,5vw,78px); font-weight:470; letter-spacing:-.055em; line-height:1.04; margin:18px auto; text-wrap:balance; }
+.blog-reader header p { margin:0 auto 38px; max-width:58ch; font-size:clamp(18px,1.5vw,23px); text-wrap:pretty; }
+.blog-reader article>.post-image { max-width:970px; margin:auto; aspect-ratio:2.05; }
+.blog-reader article>.post-image img { object-position:50% 37%; }
+.post-body { max-width:700px; margin:50px auto 72px; }
+.post-body h2 { margin:38px 0 18px; font-size:clamp(29px,2.6vw,42px); }
+.post-body p { margin-bottom:19px; font:400 clamp(21px,1.75vw,25px)/1.52 "EB Garamond",Georgia,serif; color:#333331; }
+.more-posts { border-top:1px solid var(--border); padding-top:50px; }
+@media(max-width:1100px) {
+  .blog-page .post-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .blog-filters button { padding:9px 12px; }
+}
+@media(max-width:700px) {
+  .blog-heading { margin-bottom:24px; gap:15px; }
+  .blog-filters { gap:3px; }
+  .blog-filters button { font-size:13px; padding:8px 10px; }
+  .blog-page .post-grid,.post-grid { grid-template-columns:1fr; gap:36px; }
+  .post-feature { padding:26px 22px; min-height:410px; margin-bottom:32px; }
+  .post-feature::after { background:linear-gradient(0deg,#0a0e12ef,#10151b80 80%,#10151b33); }
+  main .post-feature .post-summary h2 { font-size:36px; }
+  .blog-reader article>.post-image { aspect-ratio:1.45; }
+  .post-body { margin:32px auto 48px; }
+  .blog-reader h1 { overflow-wrap:anywhere; }
+}
